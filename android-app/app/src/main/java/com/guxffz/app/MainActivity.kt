@@ -6,6 +6,8 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.JavascriptInterface
+import android.widget.Toast
 import android.content.Intent
 import android.net.Uri
 import android.view.ViewGroup
@@ -26,6 +28,7 @@ class MainActivity : Activity() {
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
             settings.javaScriptEnabled = true
+            addJavascriptInterface(GameLauncher(), "GUXFFZAndroid")
             settings.domStorageEnabled = true
             settings.allowFileAccess = false
             settings.allowContentAccess = false
@@ -52,6 +55,25 @@ class MainActivity : Activity() {
             webView.loadUrl(homeUrl)
         } else {
             webView.restoreState(savedInstanceState)
+        }
+    }
+
+    inner class GameLauncher {
+        @JavascriptInterface
+        fun openGame(version: String) {
+            runOnUiThread {
+                val packageName = when (version) {
+                    "ff" -> "com.dts.freefireth"
+                    "max" -> "com.dts.freefiremax"
+                    else -> return@runOnUiThread
+                }
+                val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
+                if (launchIntent != null) {
+                    startActivity(launchIntent)
+                } else {
+                    Toast.makeText(this@MainActivity, "Essa versão não está instalada.", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
