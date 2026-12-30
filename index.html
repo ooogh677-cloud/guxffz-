@@ -110,6 +110,7 @@ input[type=range]{cursor:pointer}
 /* Valores de sensibilidade apenas para visualização */
 .range-readonly{padding:12px 14px;border:1px solid #293d5f;border-radius:14px;background:#0d172a}.range-readonly .range-top{margin:0}.range-readonly .range-top strong{min-width:48px;text-align:center}
 
+.aim-guide{display:flex;align-items:center;gap:13px;margin-top:14px;padding:15px;border:1px solid #2b4164;border-radius:15px;background:#0b1629;color:#dce8ff;transition:.2s}.aim-guide .aim-cross{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#1a2945;color:#8e9dbb;font-size:29px}.aim-guide b,.aim-guide small{display:block}.aim-guide small{margin-top:4px;color:#9eacc8;font-size:11px}.aim-guide.active{border-color:#795be2;background:linear-gradient(110deg,#211d46,#11263b);box-shadow:inset 3px 0 #9a6cff}.aim-guide.active .aim-cross{color:#7ce4ff;background:#15364a;box-shadow:0 0 18px #27c7ee33}
 </style>
 </head>
 <body>
@@ -187,12 +188,14 @@ input[type=range]{cursor:pointer}
 <h2>⚡ Central de ativação</h2>
 <p class="note">Ative os módulos do painel e escolha o equilíbrio que combina com sua configuração.</p>
 <div class="toggle-list">
-<label class="toggle-row"><span><b>🎯 Ajuste de mira</b><small>Ativa o módulo de configuração de mira do painel</small></span><input id="enableAimPreview" type="checkbox" checked></label>
-<label class="toggle-row"><span><b>🔥 Perfil foco em capa</b><small>Carrega uma sugestão de sensibilidade no gerador</small></span><input id="enableCapMode" type="checkbox" checked></label>
-<label class="toggle-row"><span><b>⚖️ Equilíbrio de sensibilidade</b><small>Usa uma configuração inicial equilibrada</small></span><input id="enableBalance" type="checkbox" checked></label>
-<label class="toggle-row"><span><b>✨ Interface dinâmica</b><small>Ativa os realces e indicadores do GUTRICK</small></span><input id="enableGlow" type="checkbox" checked></label>
+<label class="toggle-row"><span><b>🎯 Guia de mira reta</b><small>Ativa uma referência visual no painel; não altera a mira no jogo.</small></span><input id="enableAimPreview" type="checkbox"></label>
+<label class="toggle-row"><span><b>🔥 Foco em capa</b><small>Ativa sugestões de sensibilidade voltadas para foco em capa.</small></span><input id="enableCapMode" type="checkbox"></label>
+<label class="toggle-row"><span><b>⚖️ Equilíbrio de sensibilidade</b><small>Ativa uma base equilibrada para o gerador.</small></span><input id="enableBalance" type="checkbox"></label>
+<label class="toggle-row"><span><b>⚡ Resposta rápida</b><small>Seleciona uma sugestão de perfil de resposta mais rápida.</small></span><input id="enableQuickResponse" type="checkbox"></label>
+<label class="toggle-row"><span><b>✨ Interface dinâmica</b><small>Ativa os realces e indicadores visuais do GUTRICK.</small></span><input id="enableGlow" type="checkbox"></label>
 </div>
-<div class="toast" id="functionStatus" aria-live="polite">Módulos ativados no painel.</div>
+<div class="aim-guide" id="aimGuide"><span class="aim-cross">＋</span><span><b>Guia de mira</b><small>Prévia visual desativada</small></span></div>
+<div class="toast" id="functionStatus" aria-live="polite">Nenhuma função ativada.</div>
 </section>
 <section class="card">
 <h2>⚙️ Aplicar configuração</h2>
@@ -328,13 +331,21 @@ document.getElementById('dpi').addEventListener('change',clearGenerated);
 const aimToggle=document.getElementById('enableAimPreview');
 const capToggle=document.getElementById('enableCapMode');
 const balanceToggle=document.getElementById('enableBalance');
+const quickToggle=document.getElementById('enableQuickResponse');
 const glowToggle=document.getElementById('enableGlow');
+const kitToggles=[aimToggle,capToggle,balanceToggle,quickToggle,glowToggle];
 function updateFunctionState(){
-const active=[aimToggle,capToggle,balanceToggle,glowToggle].filter(el=>el.checked).length;
+const active=kitToggles.filter(el=>el.checked).length;
 document.getElementById('kitCapaPage').style.filter=glowToggle.checked?'none':'saturate(.7)';
-document.getElementById('functionStatus').textContent=active+' de 4 módulos ativos no painel';
+const guide=document.getElementById('aimGuide');
+guide.classList.toggle('active',aimToggle.checked);
+guide.querySelector('small').textContent=aimToggle.checked?'Referência visual ativada — somente no painel.':'Prévia visual desativada';
+document.getElementById('functionStatus').textContent=active+' de 5 funções ativadas no painel';
+if(quickToggle.checked) document.getElementById('style').value='alta';
+if(capToggle.checked&&!quickToggle.checked) document.getElementById('style').value='capa';
+if(balanceToggle.checked&&!capToggle.checked&&!quickToggle.checked) document.getElementById('style').value='equilibrada';
 }
-[aimToggle,capToggle,balanceToggle,glowToggle].forEach(el=>el.addEventListener('change',updateFunctionState));
+kitToggles.forEach(el=>el.addEventListener('change',updateFunctionState));
 updateFunctionState();
 document.querySelectorAll('[data-kit-profile]').forEach(b=>b.addEventListener('click',()=>{const profile=b.dataset.kitProfile;document.getElementById('style').value=profile;values=[...defaults[profile]];draw();generate();document.getElementById('kitToast').textContent='Configuração '+b.textContent.trim()+' enviada ao Gerador de Sensi.';}));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainMenu').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.open).classList.add('active');window.scrollTo(0,0);}));
