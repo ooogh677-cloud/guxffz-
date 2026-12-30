@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091b">
+<title>Estica Tela</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#352052,#090611 65%);color:#fff;font:15px system-ui,Arial,sans-serif;padding:22px}
+main{max-width:520px;margin:30px auto}.card{background:#1b1228;border:1px solid #593875;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 14px 38px #0005}
+h1{font-size:30px;margin:8px 0}p{color:#c9b8dc;line-height:1.6}.tag{color:#e9b8ff;font-weight:800;letter-spacing:2px}
+label{display:flex;justify-content:space-between;gap:12px;margin:20px 0 10px;font-weight:700}input{width:100%;accent-color:#c084fc}
+.preview-wrap{overflow:hidden;border:1px solid #69468a;border-radius:14px;padding:10px;background:#100a18}
+#preview{height:210px;border-radius:10px;background:linear-gradient(135deg,#51257c,#17223e);display:grid;place-items:center;text-align:center;transform:scaleX(1);transform-origin:center}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(100deg,#7e22ce,#c026d3);color:white;font-weight:800;margin-top:16px}
+.notice{font-size:13px;background:#2b1d38;border-left:3px solid #d8b4fe;padding:12px;border-radius:8px}
+</style>
+</head>
+<body><main>
+<div class="tag">FERRAMENTA INDEPENDENTE</div><h1>↔ Estica Tela</h1>
+<p>Simulador de proporção de tela.</p>
+<section class="card">
+<label for="amount"><span>Esticamento da prévia</span><strong id="value">100%</strong></label>
+<input id="amount" type="range" min="80" max="140" value="100">
+<div class="preview-wrap"><div id="preview"><div><div style="font-size:42px">📱</div><b>PRÉVIA DA TELA</b><div>Exemplo visual</div></div></div></div>
+<button id="reset">Voltar para 100%</button>
+</section>
+<section class="card">
+<b>Importante</b>
+<p class="notice">Este site só altera a demonstração dentro da página. Um site comum não consegue esticar a tela inteira do Android nem modificar a imagem de outros aplicativos, como o Free Fire. Para isso é necessária uma configuração autorizada do próprio sistema.</p>
+</section>
+</main>
+<script>
+const slider=document.getElementById('amount'),preview=document.getElementById('preview'),value=document.getElementById('value');
+function update(){value.textContent=slider.value+'%';preview.style.transform='scaleX('+(slider.value/100)+')'}
+slider.addEventListener('input',update);
+document.getElementById('reset').addEventListener('click',()=>{slider.value=100;update()});
+</script>
+</body></html>
