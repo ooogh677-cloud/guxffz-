@@ -41,7 +41,7 @@ input[type=checkbox]{flex:0 0 auto}
 .menu-btn .menu-icon{font-size:23px;width:38px;text-align:center}
 .menu-btn small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:4px}
 .back-btn{margin-bottom:14px;background:#202d4b;border:1px solid #344766;border-radius:10px;padding:10px 13px;color:#fff;font-weight:700}
-.page{display:none}
+.toggle-list{display:grid;gap:10px;margin-top:15px}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid #304263;border-radius:14px;background:linear-gradient(110deg,#152440,#101a30);margin:0}.toggle-row b{display:block;color:#f4f7ff;font-size:13px}.toggle-row small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:4px}.toggle-row input{appearance:none;width:46px;height:26px;border-radius:20px;background:#35415b;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.toggle-row input:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.toggle-row input:checked{background:linear-gradient(90deg,#873fff,#27c7ee)}.toggle-row input:checked:before{transform:translateX(20px)}.page{display:none}
 .page.active{display:block}
 .note{font-size:12px;color:var(--muted);line-height:1.65}
 .toast{min-height:20px;color:#7fe7ff;font-size:12px;margin-top:10px}
@@ -61,7 +61,7 @@ footer{opacity:.8}
 <button class="menu-btn" data-open="generatorPage"><span class="menu-icon">🎯</span><span>Gerador de sensi<small>Escolha seu aparelho, perfil e ajuste a sensibilidade</small></span></button>
 <button class="menu-btn" data-open="slowPage"><span class="menu-icon">🐢</span><span>Boneco Lento<small>Acesse as opções do efeito visual GUXFFZ</small></span></button>
 <button class="menu-btn" data-open="resolutionPage"><span class="menu-icon">📐</span><span>Resolução da tela<small>Veja as opções reais disponíveis no Android</small></span></button>
-<button class="menu-btn" data-open="kitCapaPage"><span class="menu-icon">🎯</span><span>GUTRICK — Kit Capa<small>Treino de mira, reflexo e ajustes</small></span></button>
+<button class="menu-btn" data-open="kitCapaPage"><span class="menu-icon">🎯</span><span>GUTRICK — Kit Capa<small>Foco em capa com equilíbrio e controles rápidos</small></span></button>
 </div>
 </section>
 <div class="page" id="generatorPage">
@@ -107,9 +107,9 @@ footer{opacity:.8}
 <button class="back-btn" data-home>← Voltar ao menu</button>
 <section class="card">
 <h2>🎯 GUTRICK — KIT CAPA</h2>
-<p class="note">Personalize a aparência e os ajustes do seu painel.</p>
+<p class="note">Painel moderno de foco em capa com configurações equilibradas e controles rápidos.</p>
 <div class="grid">
-<div><label for="aimProfile">Perfil de treino</label><select id="aimProfile"><option value="equilibrado">Equilibrado</option><option value="rapido">Movimento rápido</option><option value="preciso">Precisão</option></select></div>
+<div><label for="aimProfile">Estilo de configuração</label><select id="aimProfile"><option value="equilibrado">Capa equilibrada</option><option value="capa">Foco em capa</option><option value="precisao">Precisão</option></select></div>
 <div><label for="crossStyle">Estilo do ponto de mira</label><select id="crossStyle"><option value="cross">Cruz</option><option value="dot">Ponto</option><option value="plus">Mais (+)</option></select></div>
 </div>
 <div class="card" style="margin:16px 0;background:#0b1428">
@@ -119,16 +119,21 @@ footer{opacity:.8}
 </div>
 </section>
 <section class="card">
-<h2>🟢 Ativar funções</h2>
-<p class="note">Ligue ou desligue as ferramentas do próprio GUTRICK.</p>
-<label style="display:flex;align-items:center;gap:10px;color:#f5f7ff;font-size:14px"><input id="enableAimPreview" type="checkbox" checked style="width:20px;height:20px;accent-color:#9b63ff"> Ativar prévia de mira</label>
-
-<div class="toast" id="functionStatus" aria-live="polite">Funções ativadas.</div>
+<h2>⚡ Central de ativação</h2>
+<p class="note">Ative os módulos do painel e escolha o equilíbrio que combina com sua configuração.</p>
+<div class="toggle-list">
+<label class="toggle-row"><span><b>🎯 Mira personalizada</b><small>Mostra a prévia de mira no painel</small></span><input id="enableAimPreview" type="checkbox" checked></label>
+<label class="toggle-row"><span><b>🔥 Perfil foco em capa</b><small>Carrega uma sugestão de sensibilidade no gerador</small></span><input id="enableCapMode" type="checkbox" checked></label>
+<label class="toggle-row"><span><b>⚖️ Equilíbrio de sensibilidade</b><small>Usa uma configuração inicial equilibrada</small></span><input id="enableBalance" type="checkbox" checked></label>
+<label class="toggle-row"><span><b>✨ Interface dinâmica</b><small>Ativa os realces e indicadores do GUTRICK</small></span><input id="enableGlow" type="checkbox" checked></label>
+</div>
+<div class="toast" id="functionStatus" aria-live="polite">Módulos ativados no painel.</div>
 </section>
 <section class="card">
-<h2>⚙️ Atalhos de configuração</h2>
-<p class="note">Escolha um perfil para carregar uma sugestão no gerador de sensibilidade. Você pode ajustar os valores depois.</p>
-<div class="actions"><button class="btn secondary" data-kit-profile="capa">Foco em capa</button><button class="btn secondary" data-kit-profile="precisao">Precisão</button><button class="btn secondary" data-kit-profile="equilibrada">Equilibrada</button></div>
+<h2>⚙️ Aplicar configuração</h2>
+<p class="note">Escolha uma base e envie os valores ao Gerador de Sensi para ajustar.</p>
+<div class="actions"><button class="btn" data-kit-profile="capa">🔥 Foco em capa</button><button class="btn secondary" data-kit-profile="equilibrada">⚖️ Capa equilibrada</button><button class="btn secondary" data-kit-profile="precisao">🎯 Precisão</button></div>
+<div class="toast" id="kitToast" aria-live="polite"></div>
 </section>
 </div>
 <div class="page" id="slowPage"><button class="back-btn" data-home>← Voltar ao menu</button>
@@ -162,15 +167,21 @@ draw();
 const crossPreview=document.getElementById('crossPreview');
 const aimToggle=document.getElementById('enableAimPreview');
 function updateFunctionState(){
+const cap=document.getElementById('enableCapMode').checked;
+const balance=document.getElementById('enableBalance').checked;
+const glow=document.getElementById('enableGlow').checked;
 crossPreview.style.opacity=aimToggle.checked?'1':'.25';
 document.getElementById('crossStyle').disabled=!aimToggle.checked;
-document.getElementById('functionStatus').textContent=aimToggle.checked?'Prévia de mira ligada':'Prévia de mira desligada';
+document.getElementById('aimProfile').disabled=!cap&&!balance;
+document.getElementById('kitCapaPage').style.filter=glow?'none':'saturate(.7)';
+const active=[aimToggle.checked,cap,balance,glow].filter(Boolean).length;
+document.getElementById('functionStatus').textContent=active+' de 4 módulos ativos no painel';
 }
-aimToggle.addEventListener('change',updateFunctionState);
+[aimToggle,document.getElementById('enableCapMode'),document.getElementById('enableBalance'),document.getElementById('enableGlow')].forEach(el=>el.addEventListener('change',updateFunctionState));
 function updateCross(){const v=document.getElementById('crossStyle').value;crossPreview.textContent=v==='dot'?'•':v==='cross'?'✛':'+';}
 document.getElementById('crossStyle').addEventListener('change',updateCross);
 updateFunctionState();
-document.querySelectorAll('[data-kit-profile]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('style').value=b.dataset.kitProfile;values=[...defaults[b.dataset.kitProfile]];draw();generate();document.getElementById('kitToast').textContent='Perfil carregado no Gerador de Sensi!';}));
+document.querySelectorAll('[data-kit-profile]').forEach(b=>b.addEventListener('click',()=>{const profile=b.dataset.kitProfile;document.getElementById('style').value=profile;values=[...defaults[profile]];draw();generate();document.getElementById('kitToast').textContent='Configuração '+b.textContent.trim()+' enviada ao Gerador de Sensi.';}));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainMenu').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.open).classList.add('active');window.scrollTo(0,0);}));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('mainMenu').style.display='block';window.scrollTo(0,0);}));
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
