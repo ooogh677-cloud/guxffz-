@@ -178,6 +178,7 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <button class="menu-btn" data-open="optimizationPage"><span class="menu-icon">⚙️</span><span>Otimização<small>Deixe o painel mais leve e veja dicas para o celular</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('ff')"><span class="menu-icon">🔥</span><span>Abrir Free Fire<small>Iniciar a versão normal instalada</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('max')"><span class="menu-icon">💎</span><span>Abrir Free Fire MAX<small>Iniciar a versão MAX instalada</small></span></button>
+<button class="menu-btn" data-open="stretchPage"><span class="menu-icon">↔️</span><span>Esticar tela FF<small>Prévia de proporção da imagem</small></span></button>
 <button class="menu-btn" data-open="fpsPage"><span class="menu-icon">🎮</span><span>FPS na partida<small>Como verificar o FPS pelo Game Turbo</small></span></button>
 </div>
 </section>
@@ -252,6 +253,23 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <p class="note">A resolução pode variar entre versões do mesmo modelo e região. Confirme o nome completo nas configurações do celular. Não force resoluções diferentes da nativa, nem use comandos ou apps desconhecidos: isso pode causar imagem cortada, interface difícil de usar ou instabilidade.</p>
 </div>
 <div class="toast">Consulta informativa: o SENSI ghz não muda a resolução real do aparelho.</div>
+</section>
+</div>
+<div class="page" id="stretchPage">
+<button class="back-btn" data-home>← Voltar ao menu</button>
+<section class="card">
+<h2>↔️ Esticar imagem do FF</h2>
+<p class="note">Ajuste uma prévia ilustrativa da proporção. Isso não modifica a imagem dentro do Free Fire nem aplica alterações ao jogo.</p>
+<div class="range">
+<div class="range-top"><label for="stretchAmount">Largura da prévia</label><strong id="stretchValue">100%</strong></div>
+<input id="stretchAmount" type="range" min="80" max="140" value="100" step="1">
+</div>
+<div style="overflow:hidden;border:1px solid #65408a;border-radius:14px;padding:12px;background:#100a1b">
+<div id="stretchPreview" style="height:190px;width:100%;display:grid;place-items:center;transform:scaleX(1);transform-origin:center;background:linear-gradient(145deg,#253b59,#111a2d);border-radius:10px;transition:transform .15s">
+<div style="text-align:center;color:#fff;text-shadow:0 2px 5px #000"><div style="font-size:34px">🎮</div><b>PRÉVIA FF</b><div style="font-size:11px;margin-top:5px">Proporção ilustrativa</div></div>
+</div></div>
+<div class="actions"><button class="btn secondary" id="stretchReset">Restaurar 100%</button></div>
+<div class="toast" id="stretchStatus" aria-live="polite">Prévia em 100%.</div>
 </section>
 </div>
 <div class="page" id="kitCapaPage">
@@ -568,6 +586,20 @@ document.querySelectorAll('button').forEach(button=>{button.type='button';});
  refresh();
 })();
 
+const stretchAmount=document.getElementById('stretchAmount');
+if(stretchAmount){
+ const preview=document.getElementById('stretchPreview');
+ const value=document.getElementById('stretchValue');
+ const status=document.getElementById('stretchStatus');
+ function updateStretch(){
+  const amount=Number(stretchAmount.value);
+  value.textContent=amount+'%';
+  preview.style.transform='scaleX('+(amount/100)+')';
+  status.textContent='Prévia em '+amount+'%. Não altera o Free Fire.';
+ }
+ stretchAmount.addEventListener('input',updateStretch);
+ document.getElementById('stretchReset').addEventListener('click',()=>{stretchAmount.value='100';updateStretch();});
+}
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 
 (()=> {
