@@ -95,6 +95,8 @@ input[type=range]{cursor:pointer}
 @media(max-width:520px){main{padding:14px 12px 30px}.hero{padding:15px 0 23px}.card{padding:17px;margin:12px 0}.menu-grid{grid-template-columns:1fr}.menu-btn{min-height:83px;padding:14px 38px 14px 13px}.menu-btn .menu-icon{width:40px;height:40px;flex-basis:40px}.toggle-row{padding:13px;min-height:72px}.toggle-row small{max-width:205px}}
 
 
+/* Lista de 20 configurações por perfil */
+.preset-list{display:grid;gap:10px;margin-top:16px}.preset-option{padding:13px;border:1px solid #2c4164;border-radius:14px;background:linear-gradient(120deg,#14233c,#0c172a)}.preset-option.chosen{border-color:#8e6cff;box-shadow:0 0 0 1px #8e6cff55}.preset-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.preset-heading b{font-size:13px;color:#f2f5ff}.preset-heading span,.preset-option small{font-size:10px;color:#a9b7d4;line-height:1.6}.preset-option .btn{margin-top:10px;width:100%;min-height:38px;padding:9px}.preset-list:empty{display:none}
 /* Perfis rápidos de sensibilidade */
 .quick-profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .quick-profile{min-height:88px;border:1px solid #34476a;border-radius:15px;padding:12px 9px;background:linear-gradient(145deg,#172744,#0d172b);color:#fff;text-align:left;cursor:pointer;transition:.18s}
@@ -147,6 +149,8 @@ input[type=range]{cursor:pointer}
 <section class="card">
 <h2>Ajuste de sensibilidade</h2>
 <div id="ranges"></div>
+<div id="presetList" class="preset-list"></div>
+<p class="note">O gerador cria 20 opções diferentes para o perfil escolhido. Toque em “Usar esta sensi” para selecionar uma configuração.</p>
 <p class="note">Os valores são gerados automaticamente conforme marca, modelo, resolução e perfil. Não há controles manuais de sensibilidade.</p>
 <div class="actions"><button class="btn" id="generate">Gerar sensi automaticamente</button><button class="btn secondary" id="reset">Gerar novamente</button></div>
 </section>
@@ -242,19 +246,42 @@ function updateResolutionOptions(){
  let opts=resolutionOptions[selected]||['Padrão do aparelho','HD+ (referência)','Full HD+ (referência)'];
  resolution.innerHTML=opts.map((item,i)=>'<option value="'+(i===0?'padrao':item)+'">'+item+'</option>').join('');
 }
-function createValues(){
- const profile=defaults[document.getElementById('style').value]||defaults.equilibrada;
+let generatedPresets=[];
+function buildPresets(){
+ const profileName=document.getElementById('style').value;
+ const base=defaults[profileName]||defaults.media;
  const deviceText=(brand.value+' '+model.value).toLowerCase();
  const resText=resolution.value.toLowerCase();
- let offset=0;
- if(brand.value==='iPhone') offset=2;
- else if(deviceText.includes('pro')||deviceText.includes('edge')) offset=1;
- else if(deviceText.includes('c85')||deviceText.includes('13c')) offset=-1;
- if(resText.includes('hd+')) offset-=2;
- if(resText.includes('full hd')) offset+=1;
+ let deviceOffset=0;
+ if(brand.value==='iPhone') deviceOffset=2;
+ else if(deviceText.includes('pro')||deviceText.includes('edge')) deviceOffset=1;
+ else if(deviceText.includes('c85')||deviceText.includes('13c')) deviceOffset=-1;
+ if(resText.includes('hd+')) deviceOffset-=2;
+ if(resText.includes('full hd')) deviceOffset+=1;
  const dpiValue=parseInt(document.getElementById('dpi').value,10);
- if(Number.isFinite(dpiValue)) offset+=Math.max(-2,Math.min(2,Math.round((dpiValue-360)/60)));
- values=profile.map((v,i)=>Math.max(0,Math.min(200,v+offset+(i===4?0:0))));
+ if(Number.isFinite(dpiValue)) deviceOffset+=Math.max(-2,Math.min(2,Math.round((dpiValue-360)/60)));
+ generatedPresets=Array.from({length:20},(_,index)=>{
+  const variation=index-9;
+  return base.map((value,i)=>Math.max(0,Math.min(200,value+deviceOffset+variation+(((index+1)*(i+2))%7)-3)));
+ });
+}
+function renderPresets(){
+ const list=document.getElementById('presetList');
+ if(!list)return;
+ list.innerHTML='';
+ generatedPresets.forEach((preset,index)=>{
+  const item=document.createElement('div');
+  item.className='preset-option';
+  item.innerHTML='<div class="preset-heading"><b>Configuração '+String(index+1).padStart(2,'0')+'</b><span>'+preset[0]+' / '+preset[1]+' / '+preset[2]+'...</span></div><small>'+names.map((n,i)=>n[0]+': '+preset[i]).join(' • ')+'</small><button class="btn secondary" type="button" data-use-preset="'+index+'">Usar esta sensi</button>';
+  list.appendChild(item);
+ });
+ list.querySelectorAll('[data-use-preset]').forEach(button=>button.addEventListener('click',()=>{
+  const index=Number(button.dataset.usePreset);
+  values=[...generatedPresets[index]];draw();
+  document.getElementById('result').textContent=makeText();
+  document.getElementById('toast').textContent='Configuração '+(index+1)+' selecionada!';
+  list.querySelectorAll('.preset-option').forEach((item,i)=>item.classList.toggle('chosen',i===index));
+ }));
 }
 function draw(){
  ranges.innerHTML='';
@@ -266,14 +293,14 @@ function draw(){
 }
 function makeText(){return `GUXFFZ — CONFIGURAÇÃO FF\nAparelho: ${document.getElementById('brand').value} ${document.getElementById('model').value}\nPerfil: ${document.getElementById('style').selectedOptions[0].text}\nDPI selecionado: ${document.getElementById('dpi').value}\nBoneco Lento (visual): ${document.getElementById('slowMode').checked?'Ativado':'Desativado'}\n\n`+names.map((n,i)=>`${n[0]}: ${values[i]}`).join('\n')+'\n\nAjuste os valores no jogo conforme sua preferência.';}
 function clearGenerated(){
- values=[0,0,0,0,0,0];draw();
+ generatedPresets=[];document.getElementById('presetList').innerHTML='';values=[0,0,0,0,0,0];draw();
  document.getElementById('result').textContent='Aparelho selecionado! Toque em “Gerar sensi automaticamente” para criar sua configuração.';
  document.getElementById('toast').textContent='Aguardando você gerar a sensibilidade.';
 }
 function generate(){
- createValues();draw();
+ buildPresets();values=[...generatedPresets[0]];draw();renderPresets();
  document.getElementById('result').textContent=makeText();
- document.getElementById('toast').textContent='Sensi gerada automaticamente para '+brand.value+' '+model.value+'!';
+ document.getElementById('toast').textContent='20 configurações geradas! Escolha sua favorita na lista.';
 }
 document.getElementById('style').addEventListener('change',()=>{
  document.querySelectorAll('[data-quick-profile]').forEach(item=>item.classList.toggle('selected',item.dataset.quickProfile===document.getElementById('style').value));
