@@ -171,7 +171,6 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <section class="card" id="mainMenu">
 <h2>📱 Menu principal</h2>
 <div class="menu-grid">
-<button class="menu-btn" data-open="aimTrainingPage"><span class="menu-icon">🎯</span><span>Treino de mira<small>Treine seus reflexos tocando nos alvos</small></span></button>
 <button class="menu-btn" data-open="generatorPage"><span class="menu-icon">🎯</span><span>Gerador de sensi<small>Escolha aparelho e resolução para gerar uma configuração automática</small></span></button>
 <button class="menu-btn" data-open="slowPage"><span class="menu-icon">🐢</span><span>Boneco Lento<small>Acesse as opções do efeito visual GUXFFZ</small></span></button>
 <button class="menu-btn" data-open="resolutionPage"><span class="menu-icon">📐</span><span>Resolução da tela<small>Veja as opções reais disponíveis no Android</small></span></button>
@@ -179,7 +178,7 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <button class="menu-btn" data-open="optimizationPage"><span class="menu-icon">⚙️</span><span>Otimização<small>Deixe o painel mais leve e veja dicas para o celular</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('ff')"><span class="menu-icon">🔥</span><span>Abrir Free Fire<small>Iniciar a versão normal instalada</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('max')"><span class="menu-icon">💎</span><span>Abrir Free Fire MAX<small>Iniciar a versão MAX instalada</small></span></button>
-<button class="menu-btn" data-open="updatesPage"><span class="menu-icon">🆕</span><span>Atualizações<small>Veja novidades e ferramentas adicionadas</small></span></button>
+<button class="menu-btn" data-open="fpsPage"><span class="menu-icon">📊</span><span>Monitor de FPS<small>Veja a taxa de quadros do painel</small></span></button>
 </div>
 </section>
 <div class="page" id="generatorPage">
@@ -313,33 +312,17 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 </section>
 </div>
 
-<div class="page" id="aimTrainingPage">
+<div class="page" id="fpsPage">
 <button class="back-btn" data-home>← Voltar ao menu</button>
 <section class="card">
-<h2>🎯 Treino de mira</h2>
-<p class="note">Treino de reflexo no próprio site: toque nos alvos que aparecem. Não se conecta ao Free Fire nem controla a mira do jogo.</p>
-<div class="grid">
-<div class="range-readonly"><div class="range-top"><label>Pontuação</label><strong id="aimScore">0</strong></div></div>
-<div class="range-readonly"><div class="range-top"><label>Tempo</label><strong id="aimTime">30s</strong></div></div>
+<h2>📊 Monitor de FPS</h2>
+<p class="note">Mede a fluidez desta tela do SENSI ghz. Não consegue ler o FPS interno do Free Fire.</p>
+<div style="margin:18px 0;padding:24px;text-align:center;border:1px solid #704594;border-radius:18px;background:linear-gradient(145deg,#28163e,#130d20)">
+<div class="note">FPS DO PAINEL</div>
+<div id="fpsValue" style="font-size:clamp(48px,14vw,72px);font-weight:900;color:#e9b8ff;font-variant-numeric:tabular-nums">--</div>
+<div id="fpsState" class="note">Iniciando medição…</div>
 </div>
-<div class="actions"><button class="btn" id="aimStart">▶ Iniciar treino</button><button class="btn secondary" id="aimReset">↻ Reiniciar</button></div>
-<div id="aimBoard" role="application" aria-label="Área de treino: toque nos alvos" style="position:relative;height:300px;overflow:hidden;margin-top:15px;border:1px solid #704594;border-radius:16px;background:radial-gradient(circle at center,#241438,#0d0917);touch-action:manipulation">
-<div id="aimMessage" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#cdb8e5;font-size:13px">Aperte “Iniciar treino” para começar.</div>
-<button id="aimTarget" aria-label="Alvo" style="display:none;position:absolute;width:48px;height:48px;padding:0;border:3px solid #f3d7ff;border-radius:50%;background:radial-gradient(circle,#fff 0 10%,#e879f9 12% 30%,#8b35c9 34% 65%,#32134b 68%);box-shadow:0 0 22px #c084fc;min-width:0"></button>
-</div>
-<div class="toast" id="aimResult" aria-live="polite">Melhor pontuação: <span id="aimBest">0</span></div>
-<p class="note">Dica: tente tocar no centro do alvo. O treino mede apenas seus toques e reflexos no navegador.</p>
-</section>
-</div>
-
-<div class="page" id="updatesPage">
-<button class="back-btn" data-home>← Voltar ao menu</button>
-<section class="card">
-<h2>🆕 Atualizações do SENSI ghz</h2>
-<p class="note">Histórico das funções disponíveis nesta versão do painel.</p>
-<div class="preset-option"><div class="preset-heading"><b>Versão 1.4 — Treino e utilidades</b><span>Atual</span></div><small>• Treino de reflexos com pontuação e recorde salvo no aparelho.<br>• Checklist pré-partida com progresso salvo automaticamente.<br>• Correção da inicialização do treino e navegação entre telas.</small></div>
-<div class="preset-option"><div class="preset-heading"><b>Versão 1.3 — Configurações</b></div><small>• Gerador com perfis e 20 configurações por perfil.<br>• Exportação e cópia da configuração.<br>• Opções visuais para personalizar o painel.</small></div>
-<div class="preset-option"><div class="preset-heading"><b>Sobre as funções</b></div><small>O painel não injeta códigos, não altera o Free Fire e não controla a mira do jogo. As ferramentas funcionam dentro do site e ajudam a organizar configurações e treinar reflexos.</small></div>
+<div class="preset-option"><div class="preset-heading"><b>Como funciona</b></div><small>O número é calculado pela atualização visual desta página. Ele não representa o desempenho do Free Fire nem do Free Fire MAX.</small></div>
 </section>
 </div>
 <div class="page" id="checklistPage">
@@ -577,36 +560,29 @@ document.querySelectorAll('button').forEach(button=>{button.type='button';});
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 
 (()=> {
- const board=document.getElementById('aimBoard'), target=document.getElementById('aimTarget');
- if(!board||!target)return;
- const scoreEl=document.getElementById('aimScore'),timeEl=document.getElementById('aimTime');
- const message=document.getElementById('aimMessage'),result=document.getElementById('aimResult');
- const bestEl=document.getElementById('aimBest'),start=document.getElementById('aimStart'),reset=document.getElementById('aimReset');
- let score=0,seconds=30,timer=null,running=false;
- let best=0;
- try{best=Number(localStorage.getItem('guxffzAimBest')||0)||0;}catch(e){}
- bestEl.textContent=best;
- function placeTarget(){
-  const pad=8, maxX=Math.max(pad,board.clientWidth-target.offsetWidth-pad),maxY=Math.max(pad,board.clientHeight-target.offsetHeight-pad);
-  target.style.left=(pad+Math.random()*(maxX-pad))+'px';
-  target.style.top=(pad+Math.random()*(maxY-pad))+'px';
+ const page=document.getElementById('fpsPage');
+ const value=document.getElementById('fpsValue');
+ const state=document.getElementById('fpsState');
+ if(!page||!value||!state)return;
+ let frames=0,last=0,raf=0;
+ function measure(now){
+  if(!last)last=now;
+  frames++;
+  const elapsed=now-last;
+  if(elapsed>=500){
+   const fps=Math.round(frames*1000/elapsed);
+   value.textContent=String(fps);
+   state.textContent=fps>=55?'Fluidez alta nesta tela':fps>=30?'Fluidez moderada nesta tela':'Fluidez baixa nesta tela';
+   frames=0;last=now;
+  }
+  raf=requestAnimationFrame(measure);
  }
- function stop(){
-  running=false;clearInterval(timer);timer=null;target.style.display='none';
-  start.disabled=false;start.textContent='▶ Treinar novamente';
-  message.style.display='grid';message.textContent='Treino encerrado! Pontuação: '+score;
-  if(score>best){best=score;try{localStorage.setItem('guxffzAimBest',String(best));}catch(e){}}
-  bestEl.textContent=best;result.textContent='Resultado: '+score+' acertos em 30 segundos. Melhor pontuação: '+best+'.';
- }
- function begin(){
-  if(running)return;
-  score=0;seconds=30;running=true;scoreEl.textContent='0';timeEl.textContent='30s';
-  message.style.display='none';target.style.display='block';start.disabled=true;start.textContent='Treino em andamento…';placeTarget();
-  timer=setInterval(()=>{seconds--;timeEl.textContent=seconds+'s';if(seconds<=0)stop();},1000);
- }
- target.addEventListener('click',e=>{e.preventDefault();if(!running)return;score++;scoreEl.textContent=score;placeTarget();});
- start.addEventListener('click',begin);
- reset.addEventListener('click',()=>{clearInterval(timer);timer=null;running=false;score=0;seconds=30;scoreEl.textContent='0';timeEl.textContent='30s';target.style.display='none';message.style.display='grid';message.textContent='Aperte “Iniciar treino” para começar.';start.disabled=false;start.textContent='▶ Iniciar treino';result.textContent='Melhor pontuação: '+best;});
-})();
+ const observer=new MutationObserver(()=>{
+  if(page.classList.contains('active')&&!raf){last=0;frames=0;raf=requestAnimationFrame(measure);}
+  else if(!page.classList.contains('active')&&raf){cancelAnimationFrame(raf);raf=0;value.textContent='--';state.textContent='Medição pausada';}
+ });
+ observer.observe(page,{attributes:true,attributeFilter:['class']});
+ if(page.classList.contains('active'))raf=requestAnimationFrame(measure);
+})();;
 </script>
 </body></html>
