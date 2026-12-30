@@ -11,8 +11,8 @@ android {
         applicationId = "com.guxffz.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.4"
+        versionCode = 4
+        versionName = "1.5"
     }
 
     compileOptions {
