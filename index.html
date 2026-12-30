@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d1d">
+<meta name="theme-color" content="#10091b">
 <meta name="description" content="GUXFFZ - configurador de sensibilidade para Free Fire">
 <link rel="manifest" href="manifest.webmanifest">
 <title>GUXFFZ | Configurador FF</title>
@@ -117,6 +117,52 @@ input[type=range]{cursor:pointer}
 .range-readonly{padding:12px 14px;border:1px solid #293d5f;border-radius:14px;background:#0d172a}.range-readonly .range-top{margin:0}.range-readonly .range-top strong{min-width:48px;text-align:center}
 
 .aim-guide{display:flex;align-items:center;gap:13px;margin-top:14px;padding:15px;border:1px solid #2b4164;border-radius:15px;background:#0b1629;color:#dce8ff;transition:.2s}.aim-guide .aim-cross{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#1a2945;color:#8e9dbb;font-size:29px}.aim-guide b,.aim-guide small{display:block}.aim-guide small{margin-top:4px;color:#9eacc8;font-size:11px}.aim-guide.active{border-color:#795be2;background:linear-gradient(110deg,#211d46,#11263b);box-shadow:inset 3px 0 #9a6cff}.aim-guide.active .aim-cross{color:#7ce4ff;background:#15364a;box-shadow:0 0 18px #27c7ee33}
+
+/* Tema roxo neon GUXFFZ */
+:root{color-scheme:dark;--bg:#0b0614;--card:#171027;--line:#49306d;--muted:#c0afd9;--purple:#a855f7;--cyan:#c084fc}
+body{background:radial-gradient(ellipse at 50% -15%,#54218a 0,transparent 45%),radial-gradient(ellipse at 100% 55%,#32104f 0,transparent 38%),linear-gradient(180deg,#090511,#10091b 58%,#090511);color:#fbf7ff}
+.logo{background:linear-gradient(135deg,#6d28d9,#c026d3 55%,#a855f7);box-shadow:0 0 0 7px #a855f71c,0 14px 42px #a855f766}
+.hero h1{background:linear-gradient(90deg,#fff,#e9d5ff 45%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 28px #a855f733}
+.hero p{color:#c7b2e3}
+.card{background:linear-gradient(145deg,#211332f5,#130d20f5);border-color:#493064;box-shadow:0 18px 42px #0006,inset 0 1px #ffffff0a}
+.card h2{color:#f4eaff}
+.menu-btn{background:linear-gradient(145deg,#2a1742,#160e25);border-color:#563579}
+.menu-btn:hover{border-color:#c084fc;background:linear-gradient(145deg,#3a1d59,#1d1030)}
+.menu-btn:after{color:#d8b4fe}
+.menu-btn .menu-icon{background:#a855f729;border-color:#c084fc55}
+.btn{background:linear-gradient(105deg,#7e22ce,#a855f7 55%,#c026d3);box-shadow:0 8px 22px #9333ea44}
+.btn:hover{box-shadow:0 10px 26px #a855f766}
+.btn.secondary,.back-btn{background:#261638;border-color:#593875;color:#f0e5ff}
+select{background:#160e24;border-color:#573875;color:#fff}
+select:focus,input:focus{border-color:#d8b4fe}
+.range strong{color:#f0d9ff;background:#351b4e}
+input[type=range]{accent-color:#c084fc}
+.toggle-row{background:linear-gradient(110deg,#28183d,#170f25);border-color:#50336d}
+.toggle-row:has(input:checked){border-color:#c084fc;background:linear-gradient(110deg,#392052,#211333);box-shadow:inset 3px 0 #d8b4fe,0 7px 20px #0003}
+.toggle-row input:checked,.slow-switch input:checked{background:linear-gradient(100deg,#7e22ce,#c026d3);border-color:#d8b4fe}
+.toggle-row input:focus-visible,.menu-btn:focus-visible,.btn:focus-visible{outline-color:#e9d5ff}
+#functionStatus{background:#211333;border-color:#65408a;color:#e9d5ff}
+#functionStatus:before{background:#c084fc;box-shadow:0 0 12px #c084fc}
+.result{background:#100a1b;border-color:#54366f;color:#f2eaff}
+.toast{color:#e9b8ff}
+.note,.menu-btn small,.toggle-row small{color:#c0afd9}
+.preset-option{background:linear-gradient(120deg,#28183d,#160e25);border-color:#54366f}
+.preset-option.chosen{border-color:#d8b4fe;box-shadow:0 0 0 1px #c084fc66}
+.quick-profile{background:linear-gradient(145deg,#291840,#160e25);border-color:#593875}
+.quick-profile.high,.quick-profile.medium,.quick-profile.low{border-color:#704594}
+.quick-profile.selected{box-shadow:0 0 0 2px #c084fc,0 8px 22px #9333ea44;background:linear-gradient(145deg,#49216b,#251337)}
+.range-readonly{background:#1a1029;border-color:#50336d}
+.aim-guide{background:#180f27;border-color:#54366f}
+.aim-guide.active{border-color:#c084fc;background:linear-gradient(110deg,#392052,#211333);box-shadow:inset 3px 0 #d8b4fe}
+.aim-guide.active .aim-cross{color:#f0d9ff;background:#42205f;box-shadow:0 0 18px #a855f755}
+.slow-switch{background:linear-gradient(120deg,#2a1742,#160e25);border-color:#593875}
+.slow-demo{background:#140d21;border-color:#54366f}
+.slow-orb{background:#c084fc;box-shadow:0 0 18px #a855f7aa}
+.slow-demo.active{border-color:#a855f7;color:#f0d9ff}
+body.high-contrast .card,body.high-contrast .toggle-row,body.high-contrast .menu-btn{border-color:#d8b4fe!important}
+body.simple-bg{background:#0b0614!important}
+body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
+
 </style>
 </head>
 <body>
