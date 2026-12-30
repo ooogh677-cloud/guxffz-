@@ -156,22 +156,16 @@ document.getElementById('reset').addEventListener('click',()=>{values=[...defaul
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(makeText());document.getElementById('toast').textContent='Copiado!';}catch(e){document.getElementById('toast').textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.';}});
 document.getElementById('save').addEventListener('click',()=>{const blob=new Blob([makeText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guxffz-configuracao.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('toast').textContent='Arquivo de configuração preparado.';});
 draw();
-const crossPreview=document.getElementById('crossPreview');
 const aimToggle=document.getElementById('enableAimPreview');
+const capToggle=document.getElementById('enableCapMode');
+const balanceToggle=document.getElementById('enableBalance');
+const glowToggle=document.getElementById('enableGlow');
 function updateFunctionState(){
-const cap=document.getElementById('enableCapMode').checked;
-const balance=document.getElementById('enableBalance').checked;
-const glow=document.getElementById('enableGlow').checked;
-crossPreview.style.opacity=aimToggle.checked?'1':'.25';
-document.getElementById('crossStyle').disabled=!aimToggle.checked;
-document.getElementById('aimProfile').disabled=!cap&&!balance;
-document.getElementById('kitCapaPage').style.filter=glow?'none':'saturate(.7)';
-const active=[aimToggle.checked,cap,balance,glow].filter(Boolean).length;
+const active=[aimToggle,capToggle,balanceToggle,glowToggle].filter(el=>el.checked).length;
+document.getElementById('kitCapaPage').style.filter=glowToggle.checked?'none':'saturate(.7)';
 document.getElementById('functionStatus').textContent=active+' de 4 módulos ativos no painel';
 }
-[aimToggle,document.getElementById('enableCapMode'),document.getElementById('enableBalance'),document.getElementById('enableGlow')].forEach(el=>el.addEventListener('change',updateFunctionState));
-function updateCross(){const v=document.getElementById('crossStyle').value;crossPreview.textContent=v==='dot'?'•':v==='cross'?'✛':'+';}
-document.getElementById('crossStyle').addEventListener('change',updateCross);
+[aimToggle,capToggle,balanceToggle,glowToggle].forEach(el=>el.addEventListener('change',updateFunctionState));
 updateFunctionState();
 document.querySelectorAll('[data-kit-profile]').forEach(b=>b.addEventListener('click',()=>{const profile=b.dataset.kitProfile;document.getElementById('style').value=profile;values=[...defaults[profile]];draw();generate();document.getElementById('kitToast').textContent='Configuração '+b.textContent.trim()+' enviada ao Gerador de Sensi.';}));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainMenu').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.open).classList.add('active');window.scrollTo(0,0);}));
