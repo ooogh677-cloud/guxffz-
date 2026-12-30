@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "GUXFFZ"
-include(":app")
+include(":app", ":estica-tela")
