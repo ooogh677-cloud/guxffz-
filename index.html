@@ -50,6 +50,49 @@ input[type=checkbox]{flex:0 0 auto}
 .card p strong{font-size:14px;color:#eef2ff}
 .card p .note{display:inline-block;margin-top:3px}
 footer{opacity:.8}
+
+/* GUXFFZ visual refresh */
+:root{--line:#263653;--muted:#9eacc8}
+body{background:radial-gradient(ellipse at 50% -12%,#35216d 0,transparent 43%),radial-gradient(ellipse at 100% 45%,#102e49 0,transparent 35%),#070b15;letter-spacing:.1px}
+main{max-width:760px;padding-top:28px}
+.hero{position:relative;padding:18px 0 30px}
+.logo{border:1px solid #ffffff35;box-shadow:0 0 0 7px #8c4dff12,0 14px 42px #6b4bff55}
+.hero h1{font-size:clamp(30px,8vw,39px);letter-spacing:5px}
+.hero p{font-size:13px;letter-spacing:.4px}
+.card{position:relative;background:linear-gradient(145deg,#151f35f5,#0d1629f5);border:1px solid #293b5d;border-radius:22px;padding:22px;margin:15px 0;box-shadow:0 18px 42px #0004,inset 0 1px #ffffff08}
+.card h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;color:#eaf0ff;margin-bottom:18px}
+.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu-btn{min-height:104px;position:relative;overflow:hidden;border:1px solid #2b3e62;border-radius:18px;padding:17px 38px 17px 15px;background:linear-gradient(145deg,#1a2b4a,#101a2e);font-size:14px;transition:transform .18s,border-color .18s,background .18s;cursor:pointer}
+.menu-btn:after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:27px;color:#80dcff}
+.menu-btn:active,.btn:active,.back-btn:active{transform:scale(.98)}
+.menu-btn:hover{border-color:#8064df;background:linear-gradient(145deg,#23365b,#121f37)}
+.menu-btn .menu-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#8c4dff20;border:1px solid #9a7aff35;font-size:21px}
+.menu-btn small{line-height:1.4;font-size:11px;margin-top:6px}
+.btn,.back-btn{cursor:pointer;transition:transform .16s,filter .16s,box-shadow .16s}
+.btn{border-radius:13px;min-height:46px;letter-spacing:.2px;background:linear-gradient(105deg,#8b48ff,#287fe9);box-shadow:0 8px 22px #653be844}
+.btn:hover{filter:brightness(1.12);box-shadow:0 10px 25px #653be855}
+.btn.secondary{background:#172641;border:1px solid #354a70;color:#dce8ff}
+.back-btn{border-radius:12px;padding:11px 15px;background:#15233c;border:1px solid #314568;color:#e9f2ff}
+.toggle-list{gap:12px;margin-top:18px}
+.toggle-row{min-height:76px;padding:15px 16px;border-radius:16px;background:linear-gradient(110deg,#15233b,#101a2d);border:1px solid #2a3d60;cursor:pointer;transition:.2s}
+.toggle-row:has(input:checked){border-color:#795be2;background:linear-gradient(110deg,#211d46,#11263b);box-shadow:inset 3px 0 #9a6cff,0 7px 20px #0002}
+.toggle-row b{font-size:13px;letter-spacing:.15px}
+.toggle-row small{font-size:11px;line-height:1.4;max-width:230px}
+.toggle-row input{appearance:none;-webkit-appearance:none;width:52px;height:30px;border:1px solid #465574;background:#293650;border-radius:30px;position:relative;cursor:pointer;outline:none;transition:background .2s,border-color .2s;box-shadow:inset 0 2px 4px #0004}
+.toggle-row input:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;border-radius:50%;background:#dce5f7;box-shadow:0 2px 6px #0006;transition:transform .2s}
+.toggle-row input:checked{background:linear-gradient(100deg,#8c4dff,#27c7ee);border-color:#9b76ff}
+.toggle-row input:checked:before{transform:translateX(22px);background:white}
+.toggle-row input:focus-visible,.menu-btn:focus-visible,.btn:focus-visible{outline:2px solid #69ddff;outline-offset:3px}
+#functionStatus{display:flex;align-items:center;gap:8px;margin-top:16px;padding:11px 13px;border-radius:12px;background:#0c1e30;border:1px solid #21435b;color:#7ce4ff;font-weight:700}
+#functionStatus:before{content:"";width:8px;height:8px;border-radius:50%;background:#4de0ad;box-shadow:0 0 12px #4de0ad}
+.page.active{animation:pageIn .22s ease-out}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.result{border-radius:15px;background:#080f1e;border-color:#2c3c5a}
+select{border-radius:13px;background:#0c172b}
+input[type=range]{cursor:pointer}
+.toast{padding-top:5px}
+@media(max-width:520px){main{padding:14px 12px 30px}.hero{padding:15px 0 23px}.card{padding:17px;margin:12px 0}.menu-grid{grid-template-columns:1fr}.menu-btn{min-height:83px;padding:14px 38px 14px 13px}.menu-btn .menu-icon{width:40px;height:40px;flex-basis:40px}.toggle-row{padding:13px;min-height:72px}.toggle-row small{max-width:205px}}
+
 </style>
 </head>
 <body>
