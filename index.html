@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1d">
+<meta name="description" content="GUXFFZ - configurador de sensibilidade para Free Fire">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GUXFFZ | Configurador FF</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1d;--card:#141d35;--line:#2b3a61;--muted:#aeb9d8;--purple:#8c4dff;--cyan:#30d5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#29205b 0,transparent 45%),var(--bg);color:#f5f7ff;font-family:system-ui,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 40px}.hero{text-align:center;padding:18px 0 22px}.logo{width:66px;height:66px;margin:auto;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));font-weight:1000;font-size:25px;box-shadow:0 0 30px #8c4dff66}.hero h1{letter-spacing:3px;margin:12px 0 4px;font-size:30px}.hero p{color:var(--muted);margin:0}
+.card{background:linear-gradient(145deg,#17213b,#10172b);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0005}
+h2{font-size:17px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}select{width:100%;padding:12px;border-radius:11px;background:#0b1225;color:white;border:1px solid var(--line);font-size:15px}
+.profiles{display:flex;flex-wrap:wrap;gap:8px}.profile{border:1px solid var(--line);background:#0b1225;color:white;border-radius:999px;padding:9px 13px;font-weight:650}.profile.active{background:linear-gradient(90deg,#783cff,#237edc);border-color:transparent}
+.range{margin:15px 0}.range-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}.range strong{color:#70e5ff;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#9b63ff}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;color:white;background:linear-gradient(90deg,#853fff,#277de7);flex:1;min-width:130px}.btn.secondary{background:#202d4b;border:1px solid var(--line)}.result{white-space:pre-wrap;background:#090f20;border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.7;color:#e7edff}.note{font-size:12px;color:var(--muted);line-height:1.5}.toast{min-height:20px;color:#7fe7ff;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="logo">GX</div><h1>GUXFFZ</h1><p>Configurador de sensibilidade • Free Fire</p></header>
+<section class="card">
+<h2>Seu aparelho</h2>
+<div class="grid">
+<div><label for="brand">Marca</label><select id="brand"><option>POCO</option><option>Samsung</option><option>Motorola</option><option>Xiaomi</option><option>Realme</option><option>iPhone</option><option>Outra</option></select></div>
+<div><label for="model">Modelo</label><select id="model"><option>Poco C85</option><option>Outro modelo</option></select></div>
+<div><label for="style">Perfil</label><select id="style"><option value="equilibrada">Equilibrada</option><option value="capa">Foco em capa</option><option value="precisao">Precisão</option><option value="red">Só Red</option></select></div>
+<div><label for="dpi">DPI (referência)</label><select id="dpi"><option>360</option><option>400</option><option>420</option><option>480</option><option>Personalizada / padrão</option></select></div>
+</div>
+</section>
+<section class="card">
+<h2>Ajuste de sensibilidade</h2>
+<div id="ranges"></div>
+<div class="actions"><button class="btn" id="generate">Gerar configuração</button><button class="btn secondary" id="reset">Restaurar</button></div>
+</section>
+<section class="card">
+<h2>Sua configuração</h2>
+<div class="result" id="result">Escolha seu perfil e toque em “Gerar configuração”.</div>
+<div class="actions"><button class="btn" id="copy">Copiar configuração</button><button class="btn secondary" id="save">Salvar no aparelho</button></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<p class="note">As sugestões são pontos de partida. Ajuste no próprio jogo conforme sua preferência. O GUXFFZ não altera arquivos do Free Fire, não injeta comandos e não garante resultados.</p>
+</section>
+<footer class="note" style="text-align:center;padding:10px">GUXFFZ • Projeto independente, não afiliado à Garena.</footer>
+</main>
+<script>
+const names=[["Geral",0,200],["Ponto vermelho",0,200],["Mira 2x",0,200],["Mira 4x",0,200],["Mira AWM",0,200],["Olhadinha",0,200]];
+const defaults={equilibrada:[95,90,85,80,35,75],capa:[100,95,90,85,40,80],precisao:[88,82,78,72,30,68],red:[98,100,82,75,32,76]};
+let values=[...defaults.equilibrada];
+const ranges=document.getElementById('ranges');
+function draw(){ranges.innerHTML='';names.forEach((n,i)=>{const wrap=document.createElement('div');wrap.className='range';wrap.innerHTML=`<div class="range-top"><label for="r${i}">${n[0]}</label><strong id="v${i}">${values[i]}</strong></div><input id="r${i}" type="range" min="0" max="200" value="${values[i]}">`;ranges.appendChild(wrap);wrap.querySelector('input').addEventListener('input',e=>{values[i]=+e.target.value;document.getElementById('v'+i).textContent=values[i];});});}
+function makeText(){return `GUXFFZ — CONFIGURAÇÃO FF\nAparelho: ${document.getElementById('brand').value} ${document.getElementById('model').value}\nPerfil: ${document.getElementById('style').selectedOptions[0].text}\nDPI selecionado: ${document.getElementById('dpi').value}\n\n`+names.map((n,i)=>`${n[0]}: ${values[i]}`).join('\n')+'\n\nAjuste os valores no jogo conforme sua preferência.';}
+function generate(){document.getElementById('result').textContent=makeText();document.getElementById('toast').textContent='Configuração gerada!';}
+document.getElementById('style').addEventListener('change',e=>{values=[...defaults[e.target.value]];draw();generate();});
+document.getElementById('generate').addEventListener('click',generate);
+document.getElementById('reset').addEventListener('click',()=>{values=[...defaults[document.getElementById('style').value]];draw();generate();});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(makeText());document.getElementById('toast').textContent='Copiado!';}catch(e){document.getElementById('toast').textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.';}});
+document.getElementById('save').addEventListener('click',()=>{const blob=new Blob([makeText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guxffz-configuracao.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('toast').textContent='Arquivo de configuração preparado.';});
+draw();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
+</script>
+</body></html>
