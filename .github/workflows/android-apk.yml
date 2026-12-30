@@ -1,4 +1,4 @@
-name: Build GUXFFZ Android APK
+name: Build GUXFFZ Android APK # release 1.6
 
 on:
   workflow_dispatch:
