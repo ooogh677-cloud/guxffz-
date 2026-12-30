@@ -1,0 +1,17 @@
+{
+  "name": "GUXFFZ - Configurador FF",
+  "short_name": "GUXFFZ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d1d",
+  "theme_color": "#090d1d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
