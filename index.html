@@ -32,6 +32,14 @@ label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}select{w
 </div>
 </section>
 <section class="card">
+<h2>🐢 Boneco Lento</h2>
+<label style="display:flex;align-items:center;gap:10px;color:#f5f7ff;font-size:15px">
+<input id="slowMode" type="checkbox" style="width:20px;height:20px;accent-color:#9b63ff"> Ativar efeito visual
+</label>
+<p class="note">Modo apenas ilustrativo do GUXFFZ. Não deixa inimigos lentos, não altera o Free Fire e não oferece vantagem dentro do jogo.</p>
+<div class="toast" id="slowStatus" aria-live="polite">Efeito visual desativado.</div>
+</section>
+<section class="card">
 <h2>Ajuste de sensibilidade</h2>
 <div id="ranges"></div>
 <div class="actions"><button class="btn" id="generate">Gerar configuração</button><button class="btn secondary" id="reset">Restaurar</button></div>
@@ -51,9 +59,10 @@ const defaults={equilibrada:[95,90,85,80,35,75],capa:[100,95,90,85,40,80],precis
 let values=[...defaults.equilibrada];
 const ranges=document.getElementById('ranges');
 function draw(){ranges.innerHTML='';names.forEach((n,i)=>{const wrap=document.createElement('div');wrap.className='range';wrap.innerHTML=`<div class="range-top"><label for="r${i}">${n[0]}</label><strong id="v${i}">${values[i]}</strong></div><input id="r${i}" type="range" min="0" max="200" value="${values[i]}">`;ranges.appendChild(wrap);wrap.querySelector('input').addEventListener('input',e=>{values[i]=+e.target.value;document.getElementById('v'+i).textContent=values[i];});});}
-function makeText(){return `GUXFFZ — CONFIGURAÇÃO FF\nAparelho: ${document.getElementById('brand').value} ${document.getElementById('model').value}\nPerfil: ${document.getElementById('style').selectedOptions[0].text}\nDPI selecionado: ${document.getElementById('dpi').value}\n\n`+names.map((n,i)=>`${n[0]}: ${values[i]}`).join('\n')+'\n\nAjuste os valores no jogo conforme sua preferência.';}
+function makeText(){return `GUXFFZ — CONFIGURAÇÃO FF\nAparelho: ${document.getElementById('brand').value} ${document.getElementById('model').value}\nPerfil: ${document.getElementById('style').selectedOptions[0].text}\nDPI selecionado: ${document.getElementById('dpi').value}\nBoneco Lento (visual): ${document.getElementById('slowMode').checked?'Ativado':'Desativado'}\n\n`+names.map((n,i)=>`${n[0]}: ${values[i]}`).join('\n')+'\n\nAjuste os valores no jogo conforme sua preferência.';}
 function generate(){document.getElementById('result').textContent=makeText();document.getElementById('toast').textContent='Configuração gerada!';}
 document.getElementById('style').addEventListener('change',e=>{values=[...defaults[e.target.value]];draw();generate();});
+document.getElementById('slowMode').addEventListener('change',e=>{document.getElementById('slowStatus').textContent=e.target.checked?'Efeito visual ativado! (somente no GUXFFZ)':'Efeito visual desativado.';});
 document.getElementById('generate').addEventListener('click',generate);
 document.getElementById('reset').addEventListener('click',()=>{values=[...defaults[document.getElementById('style').value]];draw();generate();});
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(makeText());document.getElementById('toast').textContent='Copiado!';}catch(e){document.getElementById('toast').textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.';}});
