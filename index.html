@@ -95,13 +95,8 @@ input[type=range]{cursor:pointer}
 @media(max-width:520px){main{padding:14px 12px 30px}.hero{padding:15px 0 23px}.card{padding:17px;margin:12px 0}.menu-grid{grid-template-columns:1fr}.menu-btn{min-height:83px;padding:14px 38px 14px 13px}.menu-btn .menu-icon{width:40px;height:40px;flex-basis:40px}.toggle-row{padding:13px;min-height:72px}.toggle-row small{max-width:205px}}
 
 
-/* Controles de sensibilidade mais fáceis no celular */
-.range{padding:12px 12px 15px;border:1px solid #293d5f;border-radius:14px;background:#0d172a}
-.range-controls{display:flex;align-items:center;gap:9px}
-.range-controls strong{min-width:44px}
-.range-step{width:34px;height:34px;border-radius:10px;border:1px solid #40577e;background:#1a2b49;color:#fff;font-size:21px;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation}
-.range-step:active{transform:scale(.94);background:#5d3bb0}
-input[type=range]{display:block;width:100%;height:32px;margin:10px 0 0;accent-color:#9b63ff;cursor:pointer;touch-action:pan-x; -webkit-appearance:auto;appearance:auto}
+/* Valores de sensibilidade apenas para visualização */
+.range-readonly{padding:12px 14px;border:1px solid #293d5f;border-radius:14px;background:#0d172a}.range-readonly .range-top{margin:0}.range-readonly .range-top strong{min-width:48px;text-align:center}
 
 </style>
 </head>
@@ -187,7 +182,7 @@ input[type=range]{display:block;width:100%;height:32px;margin:10px 0 0;accent-co
 <p><strong>Movimento em câmera lenta</strong><br><span class="note">Ative o efeito visual e veja uma demonstração de movimentos lentos dentro do GUXFFZ.</span></p>
 <p><strong>Visual de mira</strong><br><span class="note">Uma apresentação temática para deixar o painel com estilo de ferramenta profissional.</span></p>
 <p><strong>Experiência GUXFFZ</strong><br><span class="note">Personalize sua experiência com o efeito Boneco Lento.</span></p>
-<label class="toggle-row"><span><b>🐢 Ativar Boneco Lento</b><small>Liga a demonstração visual dentro do GUXFFZ</small></span><input id="slowMode" type="checkbox"></label>
+<div class="toggle-list"><label class="toggle-row"><span><b>🐢 Ativar Boneco Lento</b><small>Liga a demonstração visual dentro do GUXFFZ</small></span><input id="slowMode" type="checkbox"></label></div>
 <div class="slow-demo" id="slowDemo"><span class="slow-orb"></span><span class="slow-demo-text">Prévia do efeito visual</span></div><div class="toast" id="slowStatus" aria-live="polite">Efeito visual desativado.</div>
 </section>
 </div>
@@ -197,7 +192,7 @@ const names=[["Geral",0,200],["Ponto vermelho",0,200],["Mira 2x",0,200],["Mira 4
 const defaults={equilibrada:[95,90,85,80,35,75],capa:[100,95,90,85,40,80],precisao:[88,82,78,72,30,68],red:[98,100,82,75,32,76]};
 let values=[...defaults.equilibrada];
 const ranges=document.getElementById('ranges');
-function draw(){ranges.innerHTML='';names.forEach((n,i)=>{const wrap=document.createElement('div');wrap.className='range';wrap.innerHTML=`<div class="range-top"><label for="r${i}">${n[0]}</label><div class="range-controls"><button class="range-step" type="button" data-step="-1" aria-label="Diminuir ${n[0]}">−</button><strong id="v${i}">${values[i]}</strong><button class="range-step" type="button" data-step="1" aria-label="Aumentar ${n[0]}">+</button></div></div><input id="r${i}" type="range" min="0" max="200" step="1" value="${values[i]}" aria-label="Sensibilidade ${n[0]}">`;ranges.appendChild(wrap);const slider=wrap.querySelector('input');const valueLabel=wrap.querySelector('strong');function setValue(next){values[i]=Math.max(0,Math.min(200,Number(next)));slider.value=values[i];valueLabel.textContent=values[i];generate();}slider.addEventListener('input',e=>setValue(e.target.value));slider.addEventListener('change',e=>setValue(e.target.value));wrap.querySelectorAll('.range-step').forEach(btn=>btn.addEventListener('click',()=>setValue(values[i]+Number(btn.dataset.step)*5)));});}
+function draw(){ranges.innerHTML='';names.forEach((n,i)=>{const wrap=document.createElement('div');wrap.className='range range-readonly';wrap.innerHTML=`<div class="range-top"><label>${n[0]}</label><strong id="v${i}">${values[i]}</strong></div>`;ranges.appendChild(wrap);});}
 function makeText(){return `GUXFFZ — CONFIGURAÇÃO FF\nAparelho: ${document.getElementById('brand').value} ${document.getElementById('model').value}\nPerfil: ${document.getElementById('style').selectedOptions[0].text}\nDPI selecionado: ${document.getElementById('dpi').value}\nBoneco Lento (visual): ${document.getElementById('slowMode').checked?'Ativado':'Desativado'}\n\n`+names.map((n,i)=>`${n[0]}: ${values[i]}`).join('\n')+'\n\nAjuste os valores no jogo conforme sua preferência.';}
 function generate(){document.getElementById('result').textContent=makeText();document.getElementById('toast').textContent='Configuração gerada!';}
 document.getElementById('style').addEventListener('change',e=>{values=[...defaults[e.target.value]];draw();generate();});
