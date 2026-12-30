@@ -179,7 +179,6 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <button class="menu-btn" type="button" onclick="openInstalledGame('ff')"><span class="menu-icon">🔥</span><span>Abrir Free Fire<small>Iniciar a versão normal instalada</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('max')"><span class="menu-icon">💎</span><span>Abrir Free Fire MAX<small>Iniciar a versão MAX instalada</small></span></button>
 <button class="menu-btn" data-open="stretchPage"><span class="menu-icon">↔️</span><span>Esticar tela FF<small>Prévia de proporção da imagem</small></span></button>
-<button class="menu-btn" data-open="fpsPage"><span class="menu-icon">🎮</span><span>FPS na partida<small>Como verificar o FPS pelo Game Turbo</small></span></button>
 </div>
 </section>
 <div class="page" id="generatorPage">
@@ -330,30 +329,6 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 </section>
 </div>
 
-<div class="page" id="fpsPage">
-<button class="back-btn" data-home>← Voltar ao menu</button>
-<section class="card">
-<h2>🎮 FPS durante a partida</h2>
-<p class="note">No POCO, confira se o Game Turbo oferece um monitor de desempenho com FPS. A disponibilidade muda conforme a versão do sistema.</p>
-<div class="preset-option">
-<div class="preset-heading"><b>1. Abra o Game Turbo</b></div>
-<small>Abra o aplicativo Segurança e procure por Game Turbo. Em algumas versões, ele também aparece nas configurações do aparelho.</small>
-</div>
-<div class="preset-option">
-<div class="preset-heading"><b>2. Adicione o Free Fire</b></div>
-<small>Na lista de jogos do Game Turbo, confira se Free Fire ou Free Fire MAX está adicionado e abra o jogo por ali.</small>
-</div>
-<div class="preset-option">
-<div class="preset-heading"><b>3. Procure o monitor</b></div>
-<small>Durante a partida, abra a barra lateral do Game Turbo e procure por Monitor de desempenho, FPS ou uma opção semelhante. Se não aparecer, sua versão pode não oferecer contador de FPS.</small>
-</div>
-<div class="preset-option">
-<div class="preset-heading"><b>Importante</b></div>
-<small>O SENSI ghz não consegue ler o FPS interno do jogo. Não mostraremos um número estimado como se fosse o FPS real.</small>
-</div>
-<p class="note">Se o botão de configurações não abrir no seu Android, abra manualmente o app Segurança e procure Game Turbo.</p>
-</section>
-</div>
 <div class="page" id="checklistPage">
 <button class="back-btn" data-home>← Voltar ao menu</button>
 <section class="card">
@@ -602,30 +577,5 @@ if(stretchAmount){
 }
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 
-(()=> {
- const page=document.getElementById('fpsPage');
- const value=document.getElementById('fpsValue');
- const state=document.getElementById('fpsState');
- if(!page||!value||!state)return;
- let frames=0,last=0,raf=0;
- function measure(now){
-  if(!last)last=now;
-  frames++;
-  const elapsed=now-last;
-  if(elapsed>=500){
-   const fps=Math.round(frames*1000/elapsed);
-   value.textContent=String(fps);
-   state.textContent=fps>=55?'Fluidez alta nesta tela':fps>=30?'Fluidez moderada nesta tela':'Fluidez baixa nesta tela';
-   frames=0;last=now;
-  }
-  raf=requestAnimationFrame(measure);
- }
- const observer=new MutationObserver(()=>{
-  if(page.classList.contains('active')&&!raf){last=0;frames=0;raf=requestAnimationFrame(measure);}
-  else if(!page.classList.contains('active')&&raf){cancelAnimationFrame(raf);raf=0;value.textContent='--';state.textContent='Medição pausada';}
- });
- observer.observe(page,{attributes:true,attributeFilter:['class']});
- if(page.classList.contains('active'))raf=requestAnimationFrame(measure);
-})();;
 </script>
 </body></html>
