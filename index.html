@@ -178,7 +178,7 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <button class="menu-btn" data-open="optimizationPage"><span class="menu-icon">⚙️</span><span>Otimização<small>Deixe o painel mais leve e veja dicas para o celular</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('ff')"><span class="menu-icon">🔥</span><span>Abrir Free Fire<small>Iniciar a versão normal instalada</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('max')"><span class="menu-icon">💎</span><span>Abrir Free Fire MAX<small>Iniciar a versão MAX instalada</small></span></button>
-<button class="menu-btn" data-open="fpsPage"><span class="menu-icon">📊</span><span>Monitor de FPS<small>Veja a taxa de quadros do painel</small></span></button>
+<button class="menu-btn" data-open="fpsPage"><span class="menu-icon">🎮</span><span>FPS na partida<small>Como verificar o FPS pelo Game Turbo</small></span></button>
 </div>
 </section>
 <div class="page" id="generatorPage">
@@ -315,14 +315,28 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <div class="page" id="fpsPage">
 <button class="back-btn" data-home>← Voltar ao menu</button>
 <section class="card">
-<h2>📊 Monitor de FPS</h2>
-<p class="note">Mede a fluidez desta tela do SENSI ghz. Não consegue ler o FPS interno do Free Fire.</p>
-<div style="margin:18px 0;padding:24px;text-align:center;border:1px solid #704594;border-radius:18px;background:linear-gradient(145deg,#28163e,#130d20)">
-<div class="note">FPS DO PAINEL</div>
-<div id="fpsValue" style="font-size:clamp(48px,14vw,72px);font-weight:900;color:#e9b8ff;font-variant-numeric:tabular-nums">--</div>
-<div id="fpsState" class="note">Iniciando medição…</div>
+<h2>🎮 FPS durante a partida</h2>
+<p class="note">No POCO, confira se o Game Turbo oferece um monitor de desempenho com FPS. A disponibilidade muda conforme a versão do sistema.</p>
+<div class="preset-option">
+<div class="preset-heading"><b>1. Abra o Game Turbo</b></div>
+<small>Abra o aplicativo Segurança e procure por Game Turbo. Em algumas versões, ele também aparece nas configurações do aparelho.</small>
 </div>
-<div class="preset-option"><div class="preset-heading"><b>Como funciona</b></div><small>O número é calculado pela atualização visual desta página. Ele não representa o desempenho do Free Fire nem do Free Fire MAX.</small></div>
+<div class="preset-option">
+<div class="preset-heading"><b>2. Adicione o Free Fire</b></div>
+<small>Na lista de jogos do Game Turbo, confira se Free Fire ou Free Fire MAX está adicionado e abra o jogo por ali.</small>
+</div>
+<div class="preset-option">
+<div class="preset-heading"><b>3. Procure o monitor</b></div>
+<small>Durante a partida, abra a barra lateral do Game Turbo e procure por Monitor de desempenho, FPS ou uma opção semelhante. Se não aparecer, sua versão pode não oferecer contador de FPS.</small>
+</div>
+<div class="preset-option">
+<div class="preset-heading"><b>Importante</b></div>
+<small>O SENSI ghz não consegue ler o FPS interno do jogo. Não mostraremos um número estimado como se fosse o FPS real.</small>
+</div>
+<div class="actions">
+<button class="btn secondary" type="button" onclick="window.open('app-settings:','_self')">Configurações do aparelho</button>
+</div>
+<p class="note">Se o botão de configurações não abrir no seu Android, abra manualmente o app Segurança e procure Game Turbo.</p>
 </section>
 </div>
 <div class="page" id="checklistPage">
