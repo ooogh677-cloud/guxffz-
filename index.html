@@ -36,6 +36,13 @@ input[type=checkbox]{flex:0 0 auto}
 .btn{border:0;border-radius:12px;padding:13px 16px;font-weight:800;color:white;background:linear-gradient(100deg,#853fff,#277de7);flex:1;min-width:130px;box-shadow:0 6px 16px #5b39b633}
 .btn.secondary{background:#202d4b;border:1px solid #344766;box-shadow:none}
 .result{white-space:pre-wrap;background:#090f20;border:1px solid var(--line);border-radius:13px;padding:16px;line-height:1.8;color:#e7edff;font-size:13px;overflow-wrap:anywhere}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.menu-btn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:17px;border:1px solid #304263;border-radius:15px;background:linear-gradient(110deg,#172746,#101a30);color:#fff;font-weight:800;font-size:15px}
+.menu-btn .menu-icon{font-size:23px;width:38px;text-align:center}
+.menu-btn small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:4px}
+.back-btn{margin-bottom:14px;background:#202d4b;border:1px solid #344766;border-radius:10px;padding:10px 13px;color:#fff;font-weight:700}
+.page{display:none}
+.page.active{display:block}
 .note{font-size:12px;color:var(--muted);line-height:1.65}
 .toast{min-height:20px;color:#7fe7ff;font-size:12px;margin-top:10px}
 #slowStatus{padding-top:3px}
@@ -48,6 +55,15 @@ footer{opacity:.8}
 <body>
 <main>
 <header class="hero"><div class="logo">GX</div><h1>GUXFFZ</h1><p>Configurador de sensibilidade • Free Fire</p></header>
+<section class="card" id="mainMenu">
+<h2>📱 Menu principal</h2>
+<div class="menu-grid">
+<button class="menu-btn" data-open="generatorPage"><span class="menu-icon">🎯</span><span>Gerador de sensi<small>Escolha seu aparelho, perfil e ajuste a sensibilidade</small></span></button>
+<button class="menu-btn" data-open="slowPage"><span class="menu-icon">🐢</span><span>Boneco Lento<small>Acesse as opções do efeito visual GUXFFZ</small></span></button>
+</div>
+</section>
+<div class="page" id="generatorPage">
+<button class="back-btn" data-home>← Voltar ao menu</button>
 <section class="card">
 <h2>Seu aparelho</h2>
 <div class="grid">
@@ -57,16 +73,7 @@ footer{opacity:.8}
 <div><label for="dpi">DPI (referência)</label><select id="dpi"><option>360</option><option>400</option><option>420</option><option>480</option><option>Personalizada / padrão</option></select></div>
 </div>
 </section>
-<section class="card">
-<h2>🐢 Boneco Lento</h2>
-<p><strong>Movimento em câmera lenta</strong><br><span class="note">Ative o efeito visual e veja uma demonstração de movimentos lentos dentro do GUXFFZ.</span></p>
-<p><strong>Visual de mira</strong><br><span class="note">Uma apresentação temática para deixar o painel com estilo de ferramenta profissional.</span></p>
-<p><strong>Experiência GUXFFZ</strong><br><span class="note">Personalize sua experiência com o efeito Boneco Lento.</span></p>
-<label style="display:flex;align-items:center;gap:10px;color:#f5f7ff;font-size:15px">
-<input id="slowMode" type="checkbox" style="width:20px;height:20px;accent-color:#9b63ff"> Ativar efeito visual
-</label>
-<div class="toast" id="slowStatus" aria-live="polite">Efeito visual desativado.</div>
-</section>
+
 <section class="card">
 <h2>Ajuste de sensibilidade</h2>
 <div id="ranges"></div>
@@ -80,6 +87,19 @@ footer{opacity:.8}
 <p class="note">As sugestões são pontos de partida. Ajuste no próprio jogo conforme sua preferência. O GUXFFZ não altera arquivos do Free Fire, não injeta comandos e não garante resultados.</p>
 </section>
 <footer class="note" style="text-align:center;padding:10px">GUXFFZ • Projeto independente, não afiliado à Garena.</footer>
+</div>
+<div class="page" id="slowPage"><button class="back-btn" data-home>← Voltar ao menu</button>
+<section class="card">
+<h2>🐢 Boneco Lento</h2>
+<p><strong>Movimento em câmera lenta</strong><br><span class="note">Ative o efeito visual e veja uma demonstração de movimentos lentos dentro do GUXFFZ.</span></p>
+<p><strong>Visual de mira</strong><br><span class="note">Uma apresentação temática para deixar o painel com estilo de ferramenta profissional.</span></p>
+<p><strong>Experiência GUXFFZ</strong><br><span class="note">Personalize sua experiência com o efeito Boneco Lento.</span></p>
+<label style="display:flex;align-items:center;gap:10px;color:#f5f7ff;font-size:15px">
+<input id="slowMode" type="checkbox" style="width:20px;height:20px;accent-color:#9b63ff"> Ativar efeito visual
+</label>
+<div class="toast" id="slowStatus" aria-live="polite">Efeito visual desativado.</div>
+</section>
+</div>
 </main>
 <script>
 const names=[["Geral",0,200],["Ponto vermelho",0,200],["Mira 2x",0,200],["Mira 4x",0,200],["Mira AWM",0,200],["Olhadinha",0,200]];
@@ -96,6 +116,8 @@ document.getElementById('reset').addEventListener('click',()=>{values=[...defaul
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(makeText());document.getElementById('toast').textContent='Copiado!';}catch(e){document.getElementById('toast').textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.';}});
 document.getElementById('save').addEventListener('click',()=>{const blob=new Blob([makeText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guxffz-configuracao.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('toast').textContent='Arquivo de configuração preparado.';});
 draw();
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainMenu').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.open).classList.add('active');window.scrollTo(0,0);}));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('mainMenu').style.display='block';window.scrollTo(0,0);}));
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 </script>
 </body></html>
