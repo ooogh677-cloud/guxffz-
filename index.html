@@ -179,6 +179,7 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <button class="menu-btn" data-open="optimizationPage"><span class="menu-icon">⚙️</span><span>Otimização<small>Deixe o painel mais leve e veja dicas para o celular</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('ff')"><span class="menu-icon">🔥</span><span>Abrir Free Fire<small>Iniciar a versão normal instalada</small></span></button>
 <button class="menu-btn" type="button" onclick="openInstalledGame('max')"><span class="menu-icon">💎</span><span>Abrir Free Fire MAX<small>Iniciar a versão MAX instalada</small></span></button>
+<button class="menu-btn" data-open="updatesPage"><span class="menu-icon">🆕</span><span>Atualizações<small>Veja novidades e ferramentas adicionadas</small></span></button>
 </div>
 </section>
 <div class="page" id="generatorPage">
@@ -328,6 +329,33 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 </div>
 <div class="toast" id="aimResult" aria-live="polite">Melhor pontuação: <span id="aimBest">0</span></div>
 <p class="note">Dica: tente tocar no centro do alvo. O treino mede apenas seus toques e reflexos no navegador.</p>
+</section>
+</div>
+
+<div class="page" id="updatesPage">
+<button class="back-btn" data-home>← Voltar ao menu</button>
+<section class="card">
+<h2>🆕 Atualizações do SENSI ghz</h2>
+<p class="note">Histórico das funções disponíveis nesta versão do painel.</p>
+<div class="preset-option"><div class="preset-heading"><b>Versão 1.4 — Treino e utilidades</b><span>Atual</span></div><small>• Treino de reflexos com pontuação e recorde salvo no aparelho.<br>• Checklist pré-partida com progresso salvo automaticamente.<br>• Correção da inicialização do treino e navegação entre telas.</small></div>
+<div class="preset-option"><div class="preset-heading"><b>Versão 1.3 — Configurações</b></div><small>• Gerador com perfis e 20 configurações por perfil.<br>• Exportação e cópia da configuração.<br>• Opções visuais para personalizar o painel.</small></div>
+<div class="preset-option"><div class="preset-heading"><b>Sobre as funções</b></div><small>O painel não injeta códigos, não altera o Free Fire e não controla a mira do jogo. As ferramentas funcionam dentro do site e ajudam a organizar configurações e treinar reflexos.</small></div>
+</section>
+</div>
+<div class="page" id="checklistPage">
+<button class="back-btn" data-home>← Voltar ao menu</button>
+<section class="card">
+<h2>✅ Checklist pré-partida</h2>
+<p class="note">Marque os itens que você conferiu antes de jogar. O progresso fica salvo neste aparelho.</p>
+<div id="preflightList" class="toggle-list">
+<label class="toggle-row"><span><b>🔋 Bateria conferida</b><small>Confira se há carga suficiente para sua partida.</small></span><input type="checkbox" data-check="battery"></label>
+<label class="toggle-row"><span><b>📶 Conexão estável</b><small>Verifique Wi-Fi ou dados móveis.</small></span><input type="checkbox" data-check="network"></label>
+<label class="toggle-row"><span><b>🎧 Áudio ajustado</b><small>Confira volume e saída de áudio.</small></span><input type="checkbox" data-check="audio"></label>
+<label class="toggle-row"><span><b>⚙️ Configuração revisada</b><small>Confira seus controles e sensibilidade no jogo.</small></span><input type="checkbox" data-check="settings"></label>
+</div>
+<div class="range-readonly" style="margin-top:15px"><div class="range-top"><label>Progresso</label><strong id="checkProgress">0/4</strong></div></div>
+<div class="actions"><button class="btn secondary" id="resetChecklist">Limpar checklist</button></div>
+<div class="toast" id="checkStatus" aria-live="polite">Marque os itens conforme conferir.</div>
 </section>
 </div>
 </main>
@@ -523,9 +551,31 @@ document.addEventListener('click',function(event){
 },true);
 document.querySelectorAll('button').forEach(button=>{button.type='button';});
 
+// Checklist pré-partida: estado salvo localmente neste aparelho.
+(()=> {
+ const boxes=[...document.querySelectorAll('[data-check]')];
+ const progress=document.getElementById('checkProgress');
+ const status=document.getElementById('checkStatus');
+ const reset=document.getElementById('resetChecklist');
+ if(!boxes.length||!progress||!reset)return;
+ const key='sensiGhzPreflightV1';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
+ boxes.forEach(box=>{box.checked=!!saved[box.dataset.check];});
+ function refresh(){
+  const count=boxes.filter(box=>box.checked).length;
+  progress.textContent=count+'/'+boxes.length;
+  status.textContent=count===boxes.length?'Tudo conferido. Boa partida!':count+' de '+boxes.length+' itens conferidos.';
+  const state={};boxes.forEach(box=>state[box.dataset.check]=box.checked);
+  try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}
+ }
+ boxes.forEach(box=>box.addEventListener('change',refresh));
+ reset.addEventListener('click',()=>{boxes.forEach(box=>box.checked=false);refresh();});
+ refresh();
+})();
+
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 
-<script>
 (()=> {
  const board=document.getElementById('aimBoard'), target=document.getElementById('aimTarget');
  if(!board||!target)return;
@@ -558,6 +608,5 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.
  start.addEventListener('click',begin);
  reset.addEventListener('click',()=>{clearInterval(timer);timer=null;running=false;score=0;seconds=30;scoreEl.textContent='0';timeEl.textContent='30s';target.style.display='none';message.style.display='grid';message.textContent='Aperte “Iniciar treino” para começar.';start.disabled=false;start.textContent='▶ Iniciar treino';result.textContent='Melhor pontuação: '+best;});
 })();
-</script>
 </script>
 </body></html>
