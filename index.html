@@ -107,7 +107,7 @@ footer{opacity:.8}
 <button class="back-btn" data-home>← Voltar ao menu</button>
 <section class="card">
 <h2>🎯 GUTRICK — KIT CAPA</h2>
-<p class="note">Ferramentas de treino e personalização para ajudar você a praticar sua própria mira.</p>
+<p class="note">Personalize a aparência e os ajustes do seu painel.</p>
 <div class="grid">
 <div><label for="aimProfile">Perfil de treino</label><select id="aimProfile"><option value="equilibrado">Equilibrado</option><option value="rapido">Movimento rápido</option><option value="preciso">Precisão</option></select></div>
 <div><label for="crossStyle">Estilo do ponto de mira</label><select id="crossStyle"><option value="cross">Cruz</option><option value="dot">Ponto</option><option value="plus">Mais (+)</option></select></div>
@@ -117,21 +117,12 @@ footer{opacity:.8}
 <div id="crossPreview" style="height:145px;display:grid;place-items:center;color:#66e6ff;font-size:42px;font-weight:800">+</div>
 <p class="note">Prévia de personalização dentro do GUXFFZ.</p>
 </div>
-<h3 style="font-size:14px">Desafio de reflexo</h3>
-<p class="note">Toque no alvo assim que ele aparecer. Faça algumas rodadas para praticar sua reação.</p>
-<div id="reactionArea" style="height:170px;background:#080f20;border:1px solid #304263;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden">
-<button id="reactionTarget" class="btn" style="display:none;min-width:58px;max-width:58px;height:58px;border-radius:50%;padding:0;font-size:22px">●</button>
-<span id="reactionHint" class="note">Toque em começar para iniciar.</span>
-</div>
-<div class="actions"><button class="btn" id="startReaction">Começar treino</button><button class="btn secondary" id="resetReaction">Zerar resultado</button></div>
-<div class="result" id="reactionResult" style="margin-top:12px">Acertos: 0 • Rodadas: 0</div>
-<div class="toast" id="kitToast" aria-live="polite"></div>
 </section>
 <section class="card">
 <h2>🟢 Ativar funções</h2>
 <p class="note">Ligue ou desligue as ferramentas do próprio GUTRICK.</p>
 <label style="display:flex;align-items:center;gap:10px;color:#f5f7ff;font-size:14px"><input id="enableAimPreview" type="checkbox" checked style="width:20px;height:20px;accent-color:#9b63ff"> Ativar prévia de mira</label>
-<label style="display:flex;align-items:center;gap:10px;color:#f5f7ff;font-size:14px;margin-top:14px"><input id="enableReflex" type="checkbox" checked style="width:20px;height:20px;accent-color:#9b63ff"> Ativar treino de reflexo</label>
+
 <div class="toast" id="functionStatus" aria-live="polite">Funções ativadas.</div>
 </section>
 <section class="card">
@@ -169,27 +160,16 @@ document.getElementById('copy').addEventListener('click',async()=>{try{await nav
 document.getElementById('save').addEventListener('click',()=>{const blob=new Blob([makeText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guxffz-configuracao.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('toast').textContent='Arquivo de configuração preparado.';});
 draw();
 const crossPreview=document.getElementById('crossPreview');
-const aimToggle=document.getElementById('enableAimPreview'),reflexToggle=document.getElementById('enableReflex');
+const aimToggle=document.getElementById('enableAimPreview');
 function updateFunctionState(){
 crossPreview.style.opacity=aimToggle.checked?'1':'.25';
 document.getElementById('crossStyle').disabled=!aimToggle.checked;
-document.getElementById('reactionArea').style.opacity=reflexToggle.checked?'1':'.4';
-document.getElementById('startReaction').disabled=!reflexToggle.checked;
-document.getElementById('functionStatus').textContent=(aimToggle.checked?'Prévia de mira ligada':'Prévia de mira desligada')+' • '+(reflexToggle.checked?'Treino de reflexo ligado':'Treino de reflexo desligado');
-if(!reflexToggle.checked)finishReaction();
+document.getElementById('functionStatus').textContent=aimToggle.checked?'Prévia de mira ligada':'Prévia de mira desligada';
 }
-aimToggle.addEventListener('change',updateFunctionState);reflexToggle.addEventListener('change',updateFunctionState);
+aimToggle.addEventListener('change',updateFunctionState);
 function updateCross(){const v=document.getElementById('crossStyle').value;crossPreview.textContent=v==='dot'?'•':v==='cross'?'✛':'+';}
 document.getElementById('crossStyle').addEventListener('change',updateCross);
 updateFunctionState();
-let reactionRounds=0,reactionHits=0,reactionTimer=null,reactionStarted=0;
-const target=document.getElementById('reactionTarget'),hint=document.getElementById('reactionHint');
-function updateReaction(){document.getElementById('reactionResult').textContent='Acertos: '+reactionHits+' • Rodadas: '+reactionRounds;}
-function finishReaction(){clearTimeout(reactionTimer);target.style.display='none';hint.textContent='Treino pausado. Toque em começar para outra rodada.';}
-function showTarget(){hint.textContent='Toque no alvo!';target.style.display='block';target.style.position='absolute';target.style.left=(8+Math.random()*72)+'%';target.style.top=(8+Math.random()*58)+'%';reactionStarted=Date.now();reactionTimer=setTimeout(()=>{if(target.style.display!=='none'){reactionRounds++;target.style.display='none';hint.textContent='Opa! O tempo acabou. Tente novamente.';updateReaction();}},2200);}
-target.addEventListener('click',()=>{if(target.style.display==='none')return;reactionHits++;reactionRounds++;const elapsed=Date.now()-reactionStarted;target.style.display='none';hint.textContent='Boa! Tempo de reação: '+elapsed+' ms';updateReaction();reactionTimer=setTimeout(showTarget,650);});
-document.getElementById('startReaction').addEventListener('click',()=>{clearTimeout(reactionTimer);target.style.display='none';hint.textContent='Prepare-se...';reactionTimer=setTimeout(showTarget,900+Math.random()*1100);});
-document.getElementById('resetReaction').addEventListener('click',()=>{finishReaction();reactionRounds=0;reactionHits=0;updateReaction();hint.textContent='Resultado zerado. Toque em começar.';});
 document.querySelectorAll('[data-kit-profile]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('style').value=b.dataset.kitProfile;values=[...defaults[b.dataset.kitProfile]];draw();generate();document.getElementById('kitToast').textContent='Perfil carregado no Gerador de Sensi!';}));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainMenu').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.open).classList.add('active');window.scrollTo(0,0);}));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('mainMenu').style.display='block';window.scrollTo(0,0);}));
