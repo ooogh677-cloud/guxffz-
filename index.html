@@ -95,6 +95,16 @@ input[type=range]{cursor:pointer}
 @media(max-width:520px){main{padding:14px 12px 30px}.hero{padding:15px 0 23px}.card{padding:17px;margin:12px 0}.menu-grid{grid-template-columns:1fr}.menu-btn{min-height:83px;padding:14px 38px 14px 13px}.menu-btn .menu-icon{width:40px;height:40px;flex-basis:40px}.toggle-row{padding:13px;min-height:72px}.toggle-row small{max-width:205px}}
 
 
+/* Perfis rápidos de sensibilidade */
+.quick-profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.quick-profile{min-height:88px;border:1px solid #34476a;border-radius:15px;padding:12px 9px;background:linear-gradient(145deg,#172744,#0d172b);color:#fff;text-align:left;cursor:pointer;transition:.18s}
+.quick-profile b{display:block;font-size:13px}
+.quick-profile small{display:block;color:#a9b7d4;font-size:10px;line-height:1.35;margin-top:7px}
+.quick-profile.high{border-color:#8d4b65}
+.quick-profile.medium{border-color:#8068bf}
+.quick-profile.low{border-color:#287e91}
+.quick-profile.selected{box-shadow:0 0 0 2px #8c68ff,0 8px 22px #6545b344;background:linear-gradient(145deg,#30245a,#12253b)}
+@media(max-width:520px){.quick-profiles{grid-template-columns:1fr}.quick-profile{min-height:66px;padding:11px 13px}.quick-profile small{margin-top:3px}}
 /* Valores de sensibilidade apenas para visualização */
 .range-readonly{padding:12px 14px;border:1px solid #293d5f;border-radius:14px;background:#0d172a}.range-readonly .range-top{margin:0}.range-readonly .range-top strong{min-width:48px;text-align:center}
 
@@ -115,12 +125,21 @@ input[type=range]{cursor:pointer}
 <div class="page" id="generatorPage">
 <button class="back-btn" data-home>← Voltar ao menu</button>
 <section class="card">
+<h2>⚡ Escolha sua sensibilidade</h2>
+<div class="quick-profiles">
+<button class="quick-profile high" data-quick-profile="alta"><b>🔥 Sensi alta</b><small>Resposta mais rápida</small></button>
+<button class="quick-profile medium" data-quick-profile="media"><b>⚡ Sensi média</b><small>Equilíbrio geral</small></button>
+<button class="quick-profile low" data-quick-profile="baixa"><b>🎯 Sensi baixa</b><small>Movimentos mais suaves</small></button>
+</div>
+<p class="note">Escolha um perfil e depois gere sua configuração para o aparelho.</p>
+</section>
+<section class="card">
 <h2>Seu aparelho</h2>
 <div class="grid">
 <div><label for="brand">Marca</label><select id="brand"><option>POCO</option><option>Samsung</option><option>Motorola</option><option>Xiaomi</option><option>Realme</option><option>iPhone</option><option>Outra</option></select></div>
 <div><label for="model">Modelo</label><select id="model"><option value="Poco C85">Poco C85</option></select></div>
 <div><label for="resolution">Resolução / tela</label><select id="resolution"><option value="padrao">Padrão do aparelho</option></select></div>
-<div><label for="style">Perfil</label><select id="style"><option value="equilibrada">Equilibrada</option><option value="capa">Foco em capa</option><option value="precisao">Precisão</option><option value="red">Só Red</option></select></div>
+<div><label for="style">Perfil</label><select id="style"><option value="alta">Sensi alta</option><option value="media">Sensi média</option><option value="baixa">Sensi baixa</option><option value="equilibrada">Equilibrada</option><option value="capa">Foco em capa</option><option value="precisao">Precisão</option><option value="red">Só Red</option></select></div>
 <div><label for="dpi">DPI (referência)</label><select id="dpi"><option>360</option><option>400</option><option>420</option><option>480</option><option>Personalizada / padrão</option></select></div>
 </div>
 </section>
@@ -191,7 +210,7 @@ input[type=range]{cursor:pointer}
 </main>
 <script>
 const names=[["Geral"],["Ponto vermelho"],["Mira 2x"],["Mira 4x"],["Mira AWM"],["Olhadinha"]];
-const defaults={equilibrada:[95,90,85,80,35,75],capa:[100,95,90,85,40,80],precisao:[88,82,78,72,30,68],red:[98,100,82,75,32,76]};
+const defaults={alta:[100,98,94,90,45,88],media:[95,90,85,80,35,75],baixa:[88,82,76,70,28,65],equilibrada:[95,90,85,80,35,75],capa:[100,95,90,85,40,80],precisao:[88,82,78,72,30,68],red:[98,100,82,75,32,76]};
 let values=[0,0,0,0,0,0];
 const ranges=document.getElementById('ranges');
 const brand=document.getElementById('brand'), model=document.getElementById('model'), resolution=document.getElementById('resolution');
@@ -257,6 +276,13 @@ function generate(){
  document.getElementById('toast').textContent='Sensi gerada automaticamente para '+brand.value+' '+model.value+'!';
 }
 document.getElementById('style').addEventListener('change',clearGenerated);
+document.querySelectorAll('[data-quick-profile]').forEach(button=>button.addEventListener('click',()=>{
+ const profile=button.dataset.quickProfile;
+ document.getElementById('style').value=profile;
+ document.querySelectorAll('[data-quick-profile]').forEach(item=>item.classList.toggle('selected',item===button));
+ clearGenerated();
+ document.getElementById('toast').textContent='Perfil '+button.querySelector('b').textContent+' selecionado. Toque em Gerar sensi.';
+}));
 brand.addEventListener('change',()=>{updateDeviceOptions();clearGenerated();});
 model.addEventListener('change',()=>{updateResolutionOptions();clearGenerated();});
 resolution.addEventListener('change',clearGenerated);
