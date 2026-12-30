@@ -92,6 +92,7 @@ main{max-width:760px;padding-top:28px}
 body.light-ui *,body.light-ui *:before,body.light-ui *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 body.low-effects .card,body.low-effects .menu-btn,body.low-effects .logo,body.low-effects .btn{box-shadow:none!important}
 body.low-effects .logo{filter:none!important}
+body.compact-ui main{padding-top:14px;padding-bottom:24px}body.compact-ui .card{padding:14px;margin:9px 0;border-radius:15px}body.compact-ui .toggle-row{min-height:58px;padding:10px 12px}body.compact-ui .menu-btn{min-height:76px;padding-top:11px;padding-bottom:11px}body.high-contrast{color:#fff}body.high-contrast .note,body.high-contrast label,body.high-contrast .toggle-row small{color:#e0eaff!important}body.high-contrast .card,body.high-contrast .toggle-row,body.high-contrast .menu-btn{border-color:#7893bd!important}body.simple-bg{background:#080d19!important}body.simple-bg .card,body.simple-bg .menu-btn{background:#101a2c!important}
 
 .slow-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px;border:1px solid #35496c;border-radius:17px;background:linear-gradient(120deg,#192b49,#101a2d);margin-top:18px}.slow-switch strong{display:block;font-size:14px}.slow-switch small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.slow-switch input{appearance:none;-webkit-appearance:none;width:58px;height:32px;border-radius:30px;background:#35415b;border:1px solid #53617d;position:relative;flex:0 0 auto;cursor:pointer;transition:.2s}.slow-switch input:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 7px #0006}.slow-switch input:checked{background:linear-gradient(100deg,#8c4dff,#27c7ee);border-color:#9b76ff}.slow-switch input:checked:before{transform:translateX(26px)}.slow-demo{display:flex;align-items:center;gap:13px;padding:16px;margin-top:14px;border-radius:15px;background:#0a1427;border:1px solid #293e60;color:#aebbd5;font-size:12px}.slow-orb{width:18px;height:18px;border-radius:50%;background:#8b5cff;box-shadow:0 0 18px #8b5cff88}.slow-demo.active .slow-orb{animation:slowPulse 2.4s ease-in-out infinite}.slow-demo.active{border-color:#6d58bb;color:#dfe5ff}@keyframes slowPulse{0%,100%{transform:translateX(0) scale(.85);opacity:.65}50%{transform:translateX(34px) scale(1.25);opacity:1}}
 select{border-radius:13px;background:#0c172b}
@@ -218,6 +219,9 @@ input[type=range]{cursor:pointer}
 <div class="toggle-list">
 <label class="toggle-row"><span><b>🚀 Interface leve</b><small>Reduz animações e transições do painel.</small></span><input id="optLight" type="checkbox"></label>
 <label class="toggle-row"><span><b>✨ Reduzir efeitos visuais</b><small>Diminui brilhos e sombras decorativas do painel.</small></span><input id="optEffects" type="checkbox"></label>
+<label class="toggle-row"><span><b>📦 Modo compacto</b><small>Deixa cartões e espaços do painel mais compactos.</small></span><input id="optCompact" type="checkbox"></label>
+<label class="toggle-row"><span><b>🔎 Alto contraste</b><small>Realça textos e bordas para facilitar a leitura.</small></span><input id="optContrast" type="checkbox"></label>
+<label class="toggle-row"><span><b>🌌 Fundo simples</b><small>Remove os fundos decorativos para uma aparência mais limpa.</small></span><input id="optSimpleBg" type="checkbox"></label>
 </div>
 <div class="toast" id="optimizationStatus" aria-live="polite">Configurações visuais padrão.</div>
 </section>
@@ -373,16 +377,28 @@ updateFunctionState();
 document.querySelectorAll('[data-kit-profile]').forEach(b=>b.addEventListener('click',()=>{const profile=b.dataset.kitProfile;document.getElementById('style').value=profile;values=[...defaults[profile]];draw();generate();document.getElementById('kitToast').textContent='Configuração '+b.textContent.trim()+' enviada ao Gerador de Sensi.';}));
 const optLight=document.getElementById('optLight');
 const optEffects=document.getElementById('optEffects');
+const optCompact=document.getElementById('optCompact');
+const optContrast=document.getElementById('optContrast');
+const optSimpleBg=document.getElementById('optSimpleBg');
 function updateOptimization(){
  document.body.classList.toggle('light-ui',optLight.checked);
  document.body.classList.toggle('low-effects',optEffects.checked);
+ document.body.classList.toggle('compact-ui',optCompact.checked);
+ document.body.classList.toggle('high-contrast',optContrast.checked);
+ document.body.classList.toggle('simple-bg',optSimpleBg.checked);
  const active=[];
  if(optLight.checked) active.push('Interface leve');
  if(optEffects.checked) active.push('Efeitos reduzidos');
+ if(optCompact.checked) active.push('Modo compacto');
+ if(optContrast.checked) active.push('Alto contraste');
+ if(optSimpleBg.checked) active.push('Fundo simples');
  document.getElementById('optimizationStatus').textContent=active.length?active.join(' • ')+' ativado(s) neste painel.':'Configurações visuais padrão.';
 }
 optLight.addEventListener('change',updateOptimization);
 optEffects.addEventListener('change',updateOptimization);
+optCompact.addEventListener('change',updateOptimization);
+optContrast.addEventListener('change',updateOptimization);
+optSimpleBg.addEventListener('change',updateOptimization);
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainMenu').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.open).classList.add('active');window.scrollTo(0,0);}));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('mainMenu').style.display='block';window.scrollTo(0,0);}));
 
