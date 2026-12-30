@@ -106,7 +106,7 @@ input[type=range]{cursor:pointer}
 <section class="card" id="mainMenu">
 <h2>📱 Menu principal</h2>
 <div class="menu-grid">
-<button class="menu-btn" data-open="generatorPage"><span class="menu-icon">🎯</span><span>Gerador de sensi<small>Escolha seu aparelho, perfil e ajuste a sensibilidade</small></span></button>
+<button class="menu-btn" data-open="generatorPage"><span class="menu-icon">🎯</span><span>Gerador de sensi<small>Escolha aparelho e resolução para gerar uma configuração automática</small></span></button>
 <button class="menu-btn" data-open="slowPage"><span class="menu-icon">🐢</span><span>Boneco Lento<small>Acesse as opções do efeito visual GUXFFZ</small></span></button>
 <button class="menu-btn" data-open="resolutionPage"><span class="menu-icon">📐</span><span>Resolução da tela<small>Veja as opções reais disponíveis no Android</small></span></button>
 <button class="menu-btn" data-open="kitCapaPage"><span class="menu-icon">🎯</span><span>GUTRICK — Kit Capa<small>Foco em capa com equilíbrio e controles rápidos</small></span></button>
@@ -118,7 +118,8 @@ input[type=range]{cursor:pointer}
 <h2>Seu aparelho</h2>
 <div class="grid">
 <div><label for="brand">Marca</label><select id="brand"><option>POCO</option><option>Samsung</option><option>Motorola</option><option>Xiaomi</option><option>Realme</option><option>iPhone</option><option>Outra</option></select></div>
-<div><label for="model">Modelo</label><select id="model"><option>Poco C85</option><option>Outro modelo</option></select></div>
+<div><label for="model">Modelo</label><select id="model"><option value="Poco C85">Poco C85</option></select></div>
+<div><label for="resolution">Resolução / tela</label><select id="resolution"><option value="padrao">Padrão do aparelho</option></select></div>
 <div><label for="style">Perfil</label><select id="style"><option value="equilibrada">Equilibrada</option><option value="capa">Foco em capa</option><option value="precisao">Precisão</option><option value="red">Só Red</option></select></div>
 <div><label for="dpi">DPI (referência)</label><select id="dpi"><option>360</option><option>400</option><option>420</option><option>480</option><option>Personalizada / padrão</option></select></div>
 </div>
@@ -127,7 +128,8 @@ input[type=range]{cursor:pointer}
 <section class="card">
 <h2>Ajuste de sensibilidade</h2>
 <div id="ranges"></div>
-<div class="actions"><button class="btn" id="generate">Gerar configuração</button><button class="btn secondary" id="reset">Restaurar</button></div>
+<p class="note">Os valores são gerados automaticamente conforme marca, modelo, resolução e perfil. Não há controles manuais de sensibilidade.</p>
+<div class="actions"><button class="btn" id="generate">Gerar sensi automaticamente</button><button class="btn secondary" id="reset">Gerar novamente</button></div>
 </section>
 <section class="card">
 <h2>Sua configuração</h2>
@@ -188,22 +190,75 @@ input[type=range]{cursor:pointer}
 </div>
 </main>
 <script>
-const names=[["Geral",0,200],["Ponto vermelho",0,200],["Mira 2x",0,200],["Mira 4x",0,200],["Mira AWM",0,200],["Olhadinha",0,200]];
+const names=[["Geral"],["Ponto vermelho"],["Mira 2x"],["Mira 4x"],["Mira AWM"],["Olhadinha"]];
 const defaults={equilibrada:[95,90,85,80,35,75],capa:[100,95,90,85,40,80],precisao:[88,82,78,72,30,68],red:[98,100,82,75,32,76]};
 let values=[...defaults.equilibrada];
 const ranges=document.getElementById('ranges');
-function draw(){ranges.innerHTML='';names.forEach((n,i)=>{const wrap=document.createElement('div');wrap.className='range range-readonly';wrap.innerHTML=`<div class="range-top"><label>${n[0]}</label><strong id="v${i}">${values[i]}</strong></div>`;ranges.appendChild(wrap);});}
+const brand=document.getElementById('brand'), model=document.getElementById('model'), resolution=document.getElementById('resolution');
+const modelOptions={
+'POCO':['Poco C85','Poco X6','Poco X6 Pro','Poco M6','Outro modelo'],
+'Samsung':['Galaxy A05','Galaxy A15','Galaxy A25','Galaxy S24','Outro modelo'],
+'Motorola':['Moto G24','Moto G54','Moto G84','Edge 50','Outro modelo'],
+'Xiaomi':['Redmi 13C','Redmi Note 13','Redmi Note 13 Pro','Outro modelo'],
+'Realme':['Realme C55','Realme C65','Realme 12','Outro modelo'],
+'iPhone':['iPhone 11','iPhone 12','iPhone 13','iPhone 14','iPhone 15','iPhone 16','Outro modelo'],
+'Outra':['Outro modelo']
+};
+const resolutionOptions={
+'iPhone 11':['Padrão do aparelho · 828 × 1792'],
+'iPhone 12':['Padrão do aparelho · 1170 × 2532'],
+'iPhone 13':['Padrão do aparelho · 1170 × 2532'],
+'iPhone 14':['Padrão do aparelho · 1170 × 2532'],
+'iPhone 15':['Padrão do aparelho · 1179 × 2556'],
+'iPhone 16':['Padrão do aparelho · 1179 × 2556']
+};
+function updateDeviceOptions(){
+ const brandName=brand.value;
+ const list=modelOptions[brandName]||['Outro modelo'];
+ model.innerHTML=list.map(item=>'<option value="'+item+'">'+item+'</option>').join('');
+ updateResolutionOptions();
+}
+function updateResolutionOptions(){
+ const selected=model.value;
+ let opts=resolutionOptions[selected]||['Padrão do aparelho','HD+ (referência)','Full HD+ (referência)'];
+ resolution.innerHTML=opts.map((item,i)=>'<option value="'+(i===0?'padrao':item)+'">'+item+'</option>').join('');
+}
+function createValues(){
+ const profile=defaults[document.getElementById('style').value]||defaults.equilibrada;
+ const deviceText=(brand.value+' '+model.value).toLowerCase();
+ const resText=resolution.value.toLowerCase();
+ let offset=0;
+ if(brand.value==='iPhone') offset=2;
+ else if(deviceText.includes('pro')||deviceText.includes('edge')) offset=1;
+ else if(deviceText.includes('c85')||deviceText.includes('13c')) offset=-1;
+ if(resText.includes('hd+')) offset-=2;
+ if(resText.includes('full hd')) offset+=1;
+ const dpiValue=parseInt(document.getElementById('dpi').value,10);
+ if(Number.isFinite(dpiValue)) offset+=Math.max(-2,Math.min(2,Math.round((dpiValue-360)/60)));
+ values=profile.map((v,i)=>Math.max(0,Math.min(200,v+offset+(i===4?0:0))));
+}
+function draw(){
+ ranges.innerHTML='';
+ names.forEach((n,i)=>{
+  const wrap=document.createElement('div');wrap.className='range range-readonly';
+  wrap.innerHTML='<div class="range-top"><label>'+n[0]+'</label><strong id="v'+i+'">'+values[i]+'</strong></div>';
+  ranges.appendChild(wrap);
+ });
+}
 function makeText(){return `GUXFFZ — CONFIGURAÇÃO FF\nAparelho: ${document.getElementById('brand').value} ${document.getElementById('model').value}\nPerfil: ${document.getElementById('style').selectedOptions[0].text}\nDPI selecionado: ${document.getElementById('dpi').value}\nBoneco Lento (visual): ${document.getElementById('slowMode').checked?'Ativado':'Desativado'}\n\n`+names.map((n,i)=>`${n[0]}: ${values[i]}`).join('\n')+'\n\nAjuste os valores no jogo conforme sua preferência.';}
-function generate(){document.getElementById('result').textContent=makeText();document.getElementById('toast').textContent='Configuração gerada!';}
-document.getElementById('style').addEventListener('change',e=>{values=[...defaults[e.target.value]];draw();generate();});
+function generate(){createValues();draw();document.getElementById('result').textContent=makeText();document.getElementById('toast').textContent='Sensi gerada automaticamente para '+brand.value+' '+model.value+'!';}
+document.getElementById('style').addEventListener('change',generate);
+brand.addEventListener('change',()=>{updateDeviceOptions();generate();});
+model.addEventListener('change',()=>{updateResolutionOptions();generate();});
+resolution.addEventListener('change',generate);
 document.getElementById('slowMode').addEventListener('change',e=>{document.getElementById('slowStatus').textContent=e.target.checked?'Boneco Lento ativado no painel!':'Boneco Lento desativado.';document.getElementById('slowDemo').classList.toggle('active',e.target.checked);document.querySelector('.slow-demo-text').textContent=e.target.checked?'Demonstração em movimento lento':'Prévia do efeito visual';});
 document.getElementById('generate').addEventListener('click',generate);
-document.getElementById('reset').addEventListener('click',()=>{values=[...defaults[document.getElementById('style').value]];draw();generate();});
+document.getElementById('reset').addEventListener('click',generate);
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(makeText());document.getElementById('toast').textContent='Copiado!';}catch(e){document.getElementById('toast').textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.';}});
 document.getElementById('save').addEventListener('click',()=>{const blob=new Blob([makeText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guxffz-configuracao.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('toast').textContent='Arquivo de configuração preparado.';});
-draw();
+updateDeviceOptions();
 generate();
-['brand','model','dpi'].forEach(id=>document.getElementById(id).addEventListener('change',generate));
+document.getElementById('dpi').addEventListener('change',generate);
 const aimToggle=document.getElementById('enableAimPreview');
 const capToggle=document.getElementById('enableCapMode');
 const balanceToggle=document.getElementById('enableBalance');
