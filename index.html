@@ -192,7 +192,7 @@ input[type=range]{cursor:pointer}
 <script>
 const names=[["Geral"],["Ponto vermelho"],["Mira 2x"],["Mira 4x"],["Mira AWM"],["Olhadinha"]];
 const defaults={equilibrada:[95,90,85,80,35,75],capa:[100,95,90,85,40,80],precisao:[88,82,78,72,30,68],red:[98,100,82,75,32,76]};
-let values=[...defaults.equilibrada];
+let values=[0,0,0,0,0,0];
 const ranges=document.getElementById('ranges');
 const brand=document.getElementById('brand'), model=document.getElementById('model'), resolution=document.getElementById('resolution');
 const modelOptions={
@@ -246,19 +246,28 @@ function draw(){
  });
 }
 function makeText(){return `GUXFFZ — CONFIGURAÇÃO FF\nAparelho: ${document.getElementById('brand').value} ${document.getElementById('model').value}\nPerfil: ${document.getElementById('style').selectedOptions[0].text}\nDPI selecionado: ${document.getElementById('dpi').value}\nBoneco Lento (visual): ${document.getElementById('slowMode').checked?'Ativado':'Desativado'}\n\n`+names.map((n,i)=>`${n[0]}: ${values[i]}`).join('\n')+'\n\nAjuste os valores no jogo conforme sua preferência.';}
-function generate(){createValues();draw();document.getElementById('result').textContent=makeText();document.getElementById('toast').textContent='Sensi gerada automaticamente para '+brand.value+' '+model.value+'!';}
-document.getElementById('style').addEventListener('change',generate);
-brand.addEventListener('change',()=>{updateDeviceOptions();generate();});
-model.addEventListener('change',()=>{updateResolutionOptions();generate();});
-resolution.addEventListener('change',generate);
+function clearGenerated(){
+ values=[0,0,0,0,0,0];draw();
+ document.getElementById('result').textContent='Aparelho selecionado! Toque em “Gerar sensi automaticamente” para criar sua configuração.';
+ document.getElementById('toast').textContent='Aguardando você gerar a sensibilidade.';
+}
+function generate(){
+ createValues();draw();
+ document.getElementById('result').textContent=makeText();
+ document.getElementById('toast').textContent='Sensi gerada automaticamente para '+brand.value+' '+model.value+'!';
+}
+document.getElementById('style').addEventListener('change',clearGenerated);
+brand.addEventListener('change',()=>{updateDeviceOptions();clearGenerated();});
+model.addEventListener('change',()=>{updateResolutionOptions();clearGenerated();});
+resolution.addEventListener('change',clearGenerated);
 document.getElementById('slowMode').addEventListener('change',e=>{document.getElementById('slowStatus').textContent=e.target.checked?'Boneco Lento ativado no painel!':'Boneco Lento desativado.';document.getElementById('slowDemo').classList.toggle('active',e.target.checked);document.querySelector('.slow-demo-text').textContent=e.target.checked?'Demonstração em movimento lento':'Prévia do efeito visual';});
 document.getElementById('generate').addEventListener('click',generate);
-document.getElementById('reset').addEventListener('click',generate);
+document.getElementById('reset').addEventListener('click',clearGenerated);
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(makeText());document.getElementById('toast').textContent='Copiado!';}catch(e){document.getElementById('toast').textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.';}});
 document.getElementById('save').addEventListener('click',()=>{const blob=new Blob([makeText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guxffz-configuracao.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('toast').textContent='Arquivo de configuração preparado.';});
 updateDeviceOptions();
-generate();
-document.getElementById('dpi').addEventListener('change',generate);
+clearGenerated();
+document.getElementById('dpi').addEventListener('change',clearGenerated);
 const aimToggle=document.getElementById('enableAimPreview');
 const capToggle=document.getElementById('enableCapMode');
 const balanceToggle=document.getElementById('enableBalance');
