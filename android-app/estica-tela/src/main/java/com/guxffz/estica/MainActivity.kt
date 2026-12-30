@@ -7,7 +7,6 @@ import android.provider.Settings
 import android.graphics.Color
 import android.graphics.Typeface
 import android.view.Gravity
-import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -15,18 +14,18 @@ import android.widget.Toast
 
 class MainActivity : Activity() {
     private val purple = Color.rgb(170, 104, 255)
-    private val background = Color.rgb(12, 9, 22)
+    private val pageBackgroundColor = Color.rgb(12, 9, 22)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = background
-        window.navigationBarColor = background
+        window.statusBarColor = pageBackgroundColor
+        window.navigationBarColor = pageBackgroundColor
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(24), dp(36), dp(24), dp(24))
-            setBackgroundColor(background)
+            setBackgroundColor(pageBackgroundColor)
         }
 
         val title = TextView(this).apply {
