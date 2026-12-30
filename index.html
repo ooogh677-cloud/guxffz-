@@ -170,6 +170,28 @@ updateFunctionState();
 document.querySelectorAll('[data-kit-profile]').forEach(b=>b.addEventListener('click',()=>{const profile=b.dataset.kitProfile;document.getElementById('style').value=profile;values=[...defaults[profile]];draw();generate();document.getElementById('kitToast').textContent='Configuração '+b.textContent.trim()+' enviada ao Gerador de Sensi.';}));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainMenu').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.open).classList.add('active');window.scrollTo(0,0);}));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('mainMenu').style.display='block';window.scrollTo(0,0);}));
+
+/* Navegação reforçada: trata cliques mesmo se algum módulo falhar */
+document.addEventListener('click',function(event){
+  const openButton=event.target.closest('[data-open]');
+  const homeButton=event.target.closest('[data-home]');
+  if(openButton){
+    event.preventDefault();
+    const target=document.getElementById(openButton.getAttribute('data-open'));
+    if(!target) return;
+    document.getElementById('mainMenu').style.display='none';
+    document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+    target.classList.add('active');
+    window.scrollTo(0,0);
+  } else if(homeButton){
+    event.preventDefault();
+    document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+    document.getElementById('mainMenu').style.display='block';
+    window.scrollTo(0,0);
+  }
+},true);
+document.querySelectorAll('button').forEach(button=>{button.type='button';});
+
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 </script>
 </body></html>
