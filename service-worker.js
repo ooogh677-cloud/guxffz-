@@ -1,4 +1,4 @@
-const CACHE='guxffz-v31';
+const CACHE='guxffz-v32';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
