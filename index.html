@@ -176,6 +176,8 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 <button class="menu-btn" data-open="resolutionPage"><span class="menu-icon">📐</span><span>Resolução da tela<small>Veja as opções reais disponíveis no Android</small></span></button>
 <button class="menu-btn" data-open="kitCapaPage"><span class="menu-icon">🎯</span><span>GUTRICK — Kit Capa<small>Foco em capa com equilíbrio e controles rápidos</small></span></button>
 <button class="menu-btn" data-open="optimizationPage"><span class="menu-icon">⚙️</span><span>Otimização<small>Deixe o painel mais leve e veja dicas para o celular</small></span></button>
+<button class="menu-btn" type="button" onclick="openInstalledGame('ff')"><span class="menu-icon">🔥</span><span>Abrir Free Fire<small>Iniciar a versão normal instalada</small></span></button>
+<button class="menu-btn" type="button" onclick="openInstalledGame('max')"><span class="menu-icon">💎</span><span>Abrir Free Fire MAX<small>Iniciar a versão MAX instalada</small></span></button>
 </div>
 </section>
 <div class="page" id="generatorPage">
@@ -310,6 +312,17 @@ body.simple-bg .card,body.simple-bg .menu-btn{background:#170e24!important}
 </div>
 </main>
 <script>
+function openInstalledGame(version){
+  if(window.GUXFFZAndroid && typeof window.GUXFFZAndroid.openGame==='function'){
+    window.GUXFFZAndroid.openGame(version);
+  } else {
+    const packageName=version==='max'?'com.dts.freefiremax':'com.dts.freefireth';
+    const label=version==='max'?'Free Fire MAX':'Free Fire';
+    const status=document.getElementById('gameLaunchStatus');
+    if(status) status.textContent='Abra '+label+' pelo aplicativo Android instalado.';
+    else alert('Este botão funciona no APK Android do SENSI ghz.');
+  }
+}
 const names=[["Geral"],["Ponto vermelho"],["Mira 2x"],["Mira 4x"],["Mira AWM"],["Olhadinha"]];
 const defaults={alta:[195,190,180,170,90,175],media:[160,150,140,130,65,135],baixa:[125,115,105,95,45,100],equilibrada:[160,150,140,130,65,135],capa:[190,180,170,160,80,165],precisao:[135,125,115,105,50,110],red:[185,195,150,140,55,130]};
 let values=[0,0,0,0,0,0];
