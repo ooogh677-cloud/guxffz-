@@ -61,6 +61,7 @@ footer{opacity:.8}
 <button class="menu-btn" data-open="generatorPage"><span class="menu-icon">🎯</span><span>Gerador de sensi<small>Escolha seu aparelho, perfil e ajuste a sensibilidade</small></span></button>
 <button class="menu-btn" data-open="slowPage"><span class="menu-icon">🐢</span><span>Boneco Lento<small>Acesse as opções do efeito visual GUXFFZ</small></span></button>
 <button class="menu-btn" data-open="resolutionPage"><span class="menu-icon">📐</span><span>Resolução da tela<small>Veja as opções reais disponíveis no Android</small></span></button>
+<button class="menu-btn" data-open="kitCapaPage"><span class="menu-icon">🎯</span><span>GUTRICK — Kit Capa<small>Treino de mira, reflexo e ajustes</small></span></button>
 </div>
 </section>
 <div class="page" id="generatorPage">
@@ -102,6 +103,36 @@ footer{opacity:.8}
 <div class="toast">Informação: esta seção não altera nenhuma configuração do aparelho.</div>
 </section>
 </div>
+<div class="page" id="kitCapaPage">
+<button class="back-btn" data-home>← Voltar ao menu</button>
+<section class="card">
+<h2>🎯 GUTRICK — KIT CAPA</h2>
+<p class="note">Ferramentas de treino e personalização para ajudar você a praticar sua própria mira.</p>
+<div class="grid">
+<div><label for="aimProfile">Perfil de treino</label><select id="aimProfile"><option value="equilibrado">Equilibrado</option><option value="rapido">Movimento rápido</option><option value="preciso">Precisão</option></select></div>
+<div><label for="crossStyle">Estilo do ponto de mira</label><select id="crossStyle"><option value="cross">Cruz</option><option value="dot">Ponto</option><option value="plus">Mais (+)</option></select></div>
+</div>
+<div class="card" style="margin:16px 0;background:#0b1428">
+<strong>Prévia do ponto de mira</strong>
+<div id="crossPreview" style="height:145px;display:grid;place-items:center;color:#66e6ff;font-size:42px;font-weight:800">+</div>
+<p class="note">Prévia de personalização dentro do GUXFFZ.</p>
+</div>
+<h3 style="font-size:14px">Desafio de reflexo</h3>
+<p class="note">Toque no alvo assim que ele aparecer. Faça algumas rodadas para praticar sua reação.</p>
+<div id="reactionArea" style="height:170px;background:#080f20;border:1px solid #304263;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden">
+<button id="reactionTarget" class="btn" style="display:none;min-width:58px;max-width:58px;height:58px;border-radius:50%;padding:0;font-size:22px">●</button>
+<span id="reactionHint" class="note">Toque em começar para iniciar.</span>
+</div>
+<div class="actions"><button class="btn" id="startReaction">Começar treino</button><button class="btn secondary" id="resetReaction">Zerar resultado</button></div>
+<div class="result" id="reactionResult" style="margin-top:12px">Acertos: 0 • Rodadas: 0</div>
+<div class="toast" id="kitToast" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>⚙️ Atalhos de configuração</h2>
+<p class="note">Escolha um perfil para carregar uma sugestão no gerador de sensibilidade. Você pode ajustar os valores depois.</p>
+<div class="actions"><button class="btn secondary" data-kit-profile="capa">Foco em capa</button><button class="btn secondary" data-kit-profile="precisao">Precisão</button><button class="btn secondary" data-kit-profile="equilibrada">Equilibrada</button></div>
+</section>
+</div>
 <div class="page" id="slowPage"><button class="back-btn" data-home>← Voltar ao menu</button>
 <section class="card">
 <h2>🐢 Boneco Lento</h2>
@@ -130,6 +161,18 @@ document.getElementById('reset').addEventListener('click',()=>{values=[...defaul
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(makeText());document.getElementById('toast').textContent='Copiado!';}catch(e){document.getElementById('toast').textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.';}});
 document.getElementById('save').addEventListener('click',()=>{const blob=new Blob([makeText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guxffz-configuracao.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('toast').textContent='Arquivo de configuração preparado.';});
 draw();
+const crossPreview=document.getElementById('crossPreview');
+function updateCross(){const v=document.getElementById('crossStyle').value;crossPreview.textContent=v==='dot'?'•':v==='cross'?'✛':'+';}
+document.getElementById('crossStyle').addEventListener('change',updateCross);
+let reactionRounds=0,reactionHits=0,reactionTimer=null,reactionStarted=0;
+const target=document.getElementById('reactionTarget'),hint=document.getElementById('reactionHint');
+function updateReaction(){document.getElementById('reactionResult').textContent='Acertos: '+reactionHits+' • Rodadas: '+reactionRounds;}
+function finishReaction(){clearTimeout(reactionTimer);target.style.display='none';hint.textContent='Treino pausado. Toque em começar para outra rodada.';}
+function showTarget(){hint.textContent='Toque no alvo!';target.style.display='block';target.style.position='absolute';target.style.left=(8+Math.random()*72)+'%';target.style.top=(8+Math.random()*58)+'%';reactionStarted=Date.now();reactionTimer=setTimeout(()=>{if(target.style.display!=='none'){reactionRounds++;target.style.display='none';hint.textContent='Opa! O tempo acabou. Tente novamente.';updateReaction();}},2200);}
+target.addEventListener('click',()=>{if(target.style.display==='none')return;reactionHits++;reactionRounds++;const elapsed=Date.now()-reactionStarted;target.style.display='none';hint.textContent='Boa! Tempo de reação: '+elapsed+' ms';updateReaction();reactionTimer=setTimeout(showTarget,650);});
+document.getElementById('startReaction').addEventListener('click',()=>{clearTimeout(reactionTimer);target.style.display='none';hint.textContent='Prepare-se...';reactionTimer=setTimeout(showTarget,900+Math.random()*1100);});
+document.getElementById('resetReaction').addEventListener('click',()=>{finishReaction();reactionRounds=0;reactionHits=0;updateReaction();hint.textContent='Resultado zerado. Toque em começar.';});
+document.querySelectorAll('[data-kit-profile]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('style').value=b.dataset.kitProfile;values=[...defaults[b.dataset.kitProfile]];draw();generate();document.getElementById('kitToast').textContent='Perfil carregado no Gerador de Sensi!';}));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainMenu').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.open).classList.add('active');window.scrollTo(0,0);}));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('mainMenu').style.display='block';window.scrollTo(0,0);}));
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
