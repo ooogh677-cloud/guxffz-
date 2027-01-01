@@ -1,93 +1,102 @@
 package com.guxffz.estica
 
 import android.app.Activity
-import android.content.Intent
-import android.net.Uri
-import android.os.Bundle
-import android.provider.Settings
 import android.graphics.Color
 import android.graphics.Typeface
+import android.os.Bundle
 import android.view.Gravity
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 
 class MainActivity : Activity() {
-    private val pageBackgroundColor = Color.rgb(12, 9, 22)
-    private val prefs by lazy { getSharedPreferences("estica", MODE_PRIVATE) }
+    private val prefs by lazy { getSharedPreferences("precision_ghz", MODE_PRIVATE) }
+    private lateinit var preview: TextView
+    private lateinit var sizeValue: TextView
+    private lateinit var gapValue: TextView
+    private var crossSize = 24
+    private var crossGap = 8
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = pageBackgroundColor
-        window.navigationBarColor = pageBackgroundColor
+        crossSize = prefs.getInt("cross_size", 24)
+        crossGap = prefs.getInt("cross_gap", 8)
+        window.statusBarColor = Color.rgb(10, 9, 20)
+        window.navigationBarColor = Color.rgb(10, 9, 20)
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(dp(24), dp(36), dp(24), dp(24))
-            setBackgroundColor(pageBackgroundColor)
+            setPadding(dp(22), dp(28), dp(22), dp(22))
+            setBackgroundColor(Color.rgb(10, 9, 20))
         }
         val title = TextView(this).apply {
-            text = "ESTICA TELA"; textSize = 28f; setTextColor(Color.WHITE)
-            typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER
+            text = "PRECISION GHZ"; textSize = 27f; gravity = Gravity.CENTER
+            setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
         }
         root.addView(title, matchWrap())
-        val subtitle = TextView(this).apply {
-            text = "Ative o menu flutuante para acessá-lo por cima dos aplicativos."
-            textSize = 15f; setTextColor(Color.LTGRAY); gravity = Gravity.CENTER
-            setPadding(0, dp(12), 0, dp(24))
+        val sub = TextView(this).apply {
+            text = "Ajuste sua mira visual e salve sua configuração"
+            textSize = 14f; gravity = Gravity.CENTER
+            setTextColor(Color.LTGRAY); setPadding(0, dp(8), 0, dp(18))
         }
-        root.addView(subtitle, matchWrap())
-        val overlay = Button(this).apply {
-            text = "ATIVAR MENU FLUTUANTE"; isAllCaps = false
-            setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(170, 104, 255))
-            setOnClickListener { enableFloatingMenu() }
+        root.addView(sub, matchWrap())
+        preview = TextView(this).apply {
+            text = "＋"; gravity = Gravity.CENTER; textSize = crossSize.toFloat()
+            setTextColor(Color.rgb(90, 255, 160))
+            setBackgroundColor(Color.rgb(24, 22, 36))
         }
-        root.addView(overlay, LinearLayout.LayoutParams(-1, dp(54)))
-        val open = Button(this).apply {
-            text = "ABRIR CONFIGURAÇÕES DE TELA"; isAllCaps = false
-            setOnClickListener { openDisplaySettings() }
+        root.addView(preview, LinearLayout.LayoutParams(-1, dp(150)).apply { bottomMargin = dp(18) })
+        sizeValue = TextView(this).apply { setTextColor(Color.WHITE); textSize = 15f }
+        root.addView(sizeValue, matchWrap())
+        root.addView(SeekBar(this).apply {
+            max = 48; progress = crossSize - 8
+            setOnSeekBarChangeListener(listener { crossSize = it + 8; updatePreview() })
+        }, matchWrap())
+        gapValue = TextView(this).apply { setTextColor(Color.WHITE); textSize = 15f }
+        root.addView(gapValue, matchWrap())
+        root.addView(SeekBar(this).apply {
+            max = 24; progress = crossGap
+            setOnSeekBarChangeListener(listener { crossGap = it; updatePreview() })
+        }, matchWrap())
+        val save = Button(this).apply {
+            text = "SALVAR CONFIGURAÇÃO"; isAllCaps = false
+            setOnClickListener {
+                prefs.edit().putInt("cross_size", crossSize).putInt("cross_gap", crossGap).apply()
+                Toast.makeText(this@MainActivity, "Configuração salva neste aparelho.", Toast.LENGTH_SHORT).show()
+            }
         }
-        root.addView(open, LinearLayout.LayoutParams(-1, dp(54)).apply { topMargin = dp(10) })
+        root.addView(save, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(16) })
+        val reset = Button(this).apply {
+            text = "RESTAURAR AJUSTES"; isAllCaps = false
+            setOnClickListener {
+                crossSize = 24; crossGap = 8
+                prefs.edit().putInt("cross_size", crossSize).putInt("cross_gap", crossGap).apply()
+                recreate()
+            }
+        }
+        root.addView(reset, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(8) })
         val note = TextView(this).apply {
-            text = "IMPORTANTE\nO menu flutuante é apenas um atalho. O Android controla as opções de tela; este app não força a proporção do Free Fire nem altera a mira ou o jogo."
-            textSize = 14f; setTextColor(Color.rgb(205, 195, 220)); gravity = Gravity.CENTER
-            setPadding(dp(8), dp(24), dp(8), 0)
+            text = "A mira exibida é uma prévia visual. O app não altera o Free Fire, não gruda a mira na cabeça e não controla tiros automaticamente."
+            textSize = 12f; gravity = Gravity.CENTER; setTextColor(Color.rgb(190, 184, 205))
+            setPadding(dp(4), dp(18), dp(4), 0)
         }
         root.addView(note, matchWrap())
         setContentView(root)
+        updatePreview()
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (prefs.getBoolean("pending_overlay", false) && Settings.canDrawOverlays(this)) {
-            prefs.edit().putBoolean("pending_overlay", false).apply()
-            startFloatingService()
-        }
+    private fun updatePreview() {
+        preview.textSize = crossSize.toFloat()
+        preview.text = if (crossGap < 8) "✛" else "＋"
+        sizeValue.text = "Tamanho da mira: $crossSize"
+        gapValue.text = "Abertura visual: $crossGap"
     }
-
-    private fun enableFloatingMenu() {
-        if (Settings.canDrawOverlays(this)) startFloatingService()
-        else {
-            prefs.edit().putBoolean("pending_overlay", true).apply()
-            Toast.makeText(this, "Ative Permitir sobre outros apps e volte para cá.", Toast.LENGTH_LONG).show()
-            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
-        }
+    private fun listener(change: (Int) -> Unit) = object : SeekBar.OnSeekBarChangeListener {
+        override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) { change(value) }
+        override fun onStartTrackingTouch(bar: SeekBar?) {}
+        override fun onStopTrackingTouch(bar: SeekBar?) {}
     }
-
-    private fun startFloatingService() {
-        try {
-            startService(Intent(this, FloatingMenuService::class.java))
-            Toast.makeText(this, "Menu flutuante ativado.", Toast.LENGTH_SHORT).show()
-        } catch (_: Exception) {
-            Toast.makeText(this, "Não foi possível iniciar o menu.", Toast.LENGTH_LONG).show()
-        }
-    }
-
-    private fun openDisplaySettings() {
-        try { startActivity(Intent(Settings.ACTION_DISPLAY_SETTINGS)) }
-        catch (_: Exception) { startActivity(Intent(Settings.ACTION_SETTINGS)) }
-    }
-    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun matchWrap() = LinearLayout.LayoutParams(-1, -2)
 }
